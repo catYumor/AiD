@@ -36,7 +36,7 @@
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml" SubType="Designer" Generator="MSBuild:Compile" />
     <Resource Include="favicon.ico" />
-    <Resource Include="NULL.png" />
+    <Resource Include="Resources\NULL.png" />
   </ItemGroup>
 
   <ItemGroup>

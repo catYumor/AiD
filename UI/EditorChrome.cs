@@ -322,7 +322,7 @@ internal static class EditorChrome
     }
 
     /// <summary>
-    /// 下拉候选里的「空」项专用图标：NULL.png。
+    /// 下拉候选里的「空」项专用图标：Resources/NULL.png。
     /// 只用于候选列表，不用于赛程卡 / 地图格 / 角色格本身。
     /// </summary>
     public static FrameworkElement NullImage(double size = 34)
@@ -331,7 +331,7 @@ internal static class EditorChrome
         {
             var bitmap = new BitmapImage();
             bitmap.BeginInit();
-            bitmap.UriSource = new Uri("pack://application:,,,/NULL.png", UriKind.Absolute);
+            bitmap.UriSource = new Uri("pack://application:,,,/Resources/NULL.png", UriKind.Absolute);
             bitmap.CacheOption = BitmapCacheOption.OnLoad;
             bitmap.EndInit();
             bitmap.Freeze();

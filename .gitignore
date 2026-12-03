@@ -52,3 +52,6 @@ docs/evidence/
 /docs/
 /AGENTS.md
 /DESIGN.md
+
+# 本地工具目录（按要求移出仓库）
+/tools/
