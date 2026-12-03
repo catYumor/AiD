@@ -55,3 +55,9 @@ docs/evidence/
 
 # 本地工具目录（按要求移出仓库）
 /tools/
+
+# 自检 / 诊断实现仅保留本地开发，不进入公开仓库
+/Diagnostics/
+
+# 本地生成的安装包不进仓库
+/AiD-*-Setup.exe
