@@ -1371,11 +1371,9 @@ public sealed class OverlayRenderer
     private sealed record CachedOverlay(OverlayCacheKey Key, OverlayBitmap Bitmap);
 
     /// <summary>
-    /// 旧木纹/得分底图撤掉后的统一纯色底（用户指定）。
-    /// 说明：用户给的是 `#C6633`（5 位十六进制，WPF/CSS 都不合法），这里按最常见的补零形式
-    /// `#C66330` 处理。
+    /// 旧木纹/得分底图撤掉后的统一纯色底（用户指定 `#CC6633`）。
     /// </summary>
-    internal const string SolidLegacyBackground = "#C66330";
+    internal const string SolidLegacyBackground = "#CC6633";
 
     /// <summary>设计画布宽（300，与「队伍二得分」同宽）。</summary>
     private const double CurrentPlayerDesignWidth = 300;
