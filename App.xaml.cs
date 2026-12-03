@@ -89,6 +89,7 @@ public partial class App : Application
             _singleInstance.StartListening();
         }
 
+#if !AID_NO_SELFTEST
         if (e.Args.Any(a => a.StartsWith("--selftest", StringComparison.OrdinalIgnoreCase)))
         {
             // WinExe 没有控制台，尽量挂到父进程的控制台上；挂不上也不影响，自检会写日志文件
@@ -128,6 +129,19 @@ public partial class App : Application
             ScreenshotMode.Run(e.Args);
             return;
         }
+#else
+        // 发布版不包含自检工具；自动化参数直接拒绝，避免误弹出主窗口。
+        if (e.Args.Any(a => a.StartsWith("--selftest", StringComparison.OrdinalIgnoreCase)
+                            || a.StartsWith("--tone", StringComparison.OrdinalIgnoreCase)
+                            || a.StartsWith("--bp-shot", StringComparison.OrdinalIgnoreCase)
+                            || a.StartsWith("--screenshot", StringComparison.OrdinalIgnoreCase)))
+        {
+            TryAttachConsole();
+            Console.Error.WriteLine("此发布版不包含自检 / 截图工具。");
+            Shutdown(2);
+            return;
+        }
+#endif
 
         base.OnStartup(e);
         _mainWindow = new UI.MainWindow();
@@ -302,6 +316,7 @@ public partial class App : Application
         }
     }
 
+#if !AID_NO_SELFTEST
     /// <summary>
     /// 带窗口跑自检：UI 线程负责泵消息（这样系统授权框/窗口才有活着的宿主），
     /// 自检本体跑在后台线程上，跑完自动关闭。
@@ -338,4 +353,5 @@ public partial class App : Application
         };
         thread.Start();
     }
+#endif
 }

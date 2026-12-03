@@ -13,6 +13,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IncludeSelfTest Condition="'$(IncludeSelfTest)' == ''">false</IncludeSelfTest>
+    <DefineConstants Condition="'$(IncludeSelfTest)' != 'true'">$(DefineConstants);AID_NO_SELFTEST</DefineConstants>
     <AssemblyName>AiD</AssemblyName>
     <RootNamespace>EsportsDirector</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -49,6 +51,17 @@
                       LogicalName="AiD.Resources.overlay.fonts.AlibabaPuHuiTi-3-105-Heavy.ttf" />
 
     <!-- 3.2.5 开源素材清理：不再嵌入第三方字体；overlay 使用系统字体回退链。 -->
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(IncludeSelfTest)' != 'true'">
+    <!-- 发布版：自检实现只保留在本地开发目录，不编入安装版。 -->
+    <Compile Remove="Diagnostics/SelfTest.cs" />
+    <Compile Remove="Diagnostics/SelfTestCaptureTarget.cs" />
+    <Compile Remove="Diagnostics/ScreenshotMode.cs" />
+    <Compile Remove="Diagnostics/BpShot.cs" />
+    <Compile Remove="Diagnostics/CountingSink.cs" />
+    <Compile Remove="Diagnostics/Mp4Probe.cs" />
+    <Compile Remove="Diagnostics/TestPatternVideoSource.cs" />
   </ItemGroup>
 
   <ItemGroup>
