@@ -1,0 +1,54 @@
+# 构建产物
+bin/
+obj/
+publish/
+dist/
+
+# 运行期散件（自检日志、截图、诊断包）
+artifacts/
+
+# 录制成品（程序目录下的 record 子目录，0.2.5 起）
+record/
+
+# 运行期临时文件（把 %TEMP% 指到程序目录下，见 App.RedirectTempDirectory）
+temp/
+
+# 「导出模板」写出来的 Excel（落在程序所在目录）
+赛前信息模板.xlsx
+
+# 生成的迁移脚本（程序在运行时写出来的）
+*迁移到干净目录并启动.cmd
+
+# 编辑器 / 系统
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+
+# 迁移包与构建临时文件（开源仓库不接收）
+*.zip
+*.sha256
+*_wpftmp.csproj
+
+
+# 私有设计稿 / 规则文档（保留本机，不进入公开仓库）
+/GAME.png
+/NGISED.md
+/RULE.docx
+/team ver1.png
+/UIUX ver1.png
+
+# 本机运行数据（公开仓库只保留源码与示例工程）
+/data/
+/record/
+/temp/
+
+# 含本机界面/日志截图，公开仓库不收录
+docs/evidence/
+
+
+# 本地开发文档（保留在本机，不进入公开仓库）
+/docs/
+/AGENTS.md
+/DESIGN.md

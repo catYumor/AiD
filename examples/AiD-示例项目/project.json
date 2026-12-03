@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "scenes": [
+    {
+      "name": "主场场景",
+      "items": []
+    }
+  ],
+  "sources": [],
+  "currentScene": "主场场景",
+  "monitorDeviceId": null,
+  "masterVolumeDb": 0.0,
+  "masterMuted": false,
+  "recordFps": 30,
+  "streamFps": 60,
+  "recordHeight": 1080,
+  "streamHeight": 1080,
+  "streamDelaySeconds": 0,
+  "openingCountdownSeconds": 300,
+  "preMatch": {
+    "bestOf": 3,
+    "mapPickTeamIndex": 0,
+    "mapPickTeamByBo": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "survivorTeamByBo": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "teams": [
+      {
+        "name": "示例战队1",
+        "themeColor": "#3D8BB5",
+        "imageUri": null,
+        "survivors": [
+          {
+            "Name": "示例选手1",
+            "OnFieldOrder": 1,
+            "IsOnField": true
+          },
+          {
+            "Name": "示例选手2",
+            "OnFieldOrder": 2,
+            "IsOnField": true
+          },
+          {
+            "Name": "示例选手3",
+            "OnFieldOrder": 3,
+            "IsOnField": true
+          },
+          {
+            "Name": "示例选手4",
+            "OnFieldOrder": 4,
+            "IsOnField": true
+          }
+        ],
+        "hunters": [
+          {
+            "Name": "示例选手5",
+            "OnFieldOrder": 1,
+            "IsOnField": true
+          }
+        ]
+      },
+      {
+        "name": "示例战队2",
+        "themeColor": "#C0504D",
+        "imageUri": null,
+        "survivors": [
+          {
+            "Name": "示例选手1",
+            "OnFieldOrder": 1,
+            "IsOnField": true
+          },
+          {
+            "Name": "示例选手2",
+            "OnFieldOrder": 2,
+            "IsOnField": true
+          },
+          {
+            "Name": "示例选手3",
+            "OnFieldOrder": 3,
+            "IsOnField": true
+          },
+          {
+            "Name": "示例选手4",
+            "OnFieldOrder": 4,
+            "IsOnField": true
+          }
+        ],
+        "hunters": [
+          {
+            "Name": "示例选手5",
+            "OnFieldOrder": 1,
+            "IsOnField": true
+          }
+        ]
+      }
+    ]
+  },
+  "lootModeUsed": false,
+  "liveControl": {
+    "segment": "waiting",
+    "stepIndex": 0,
+    "auto": false
+  }
+}

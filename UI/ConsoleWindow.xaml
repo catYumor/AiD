@@ -1,0 +1,158 @@
+﻿<Window x:Class="EsportsDirector.UI.ConsoleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:EsportsDirector.UI"
+        Title="控制台 · AiD"
+        Width="840"
+        Height="620"
+        MinWidth="620"
+        MinHeight="480"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource EdWindowBg}"
+        Foreground="{StaticResource EdText}"
+        FontFamily="Microsoft YaHei UI, Segoe UI"
+        FontSize="{StaticResource EdFontBody}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+  <!-- 无系统标题栏：顶部只有一行标题 + 右上角无边框 X（可拖动，见 ConsoleWindow.xaml.cs）。
+       来源 / 场景 / 混音器 / 工程四张卡片已整块删除；添加 / 删除源统一走主窗口的
+       「视频流 / 音频流」面板。规则编辑 / 游戏信息编辑 / overlay 编辑各开一个独立窗口。 -->
+  <Grid Background="{StaticResource EdWindowBg}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="36" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <!-- 顶部拖动区：没有背景条、没有下边框，不是第二条标题栏 -->
+    <Grid x:Name="ConsoleChrome" Grid.Row="0" Background="Transparent">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+
+      <TextBlock Grid.Column="0" Text="控制台" Style="{StaticResource EdDisplayText}"
+                 Margin="12,0,0,0" VerticalAlignment="Center" />
+
+      <Button x:Name="ChromeCloseButton" Grid.Column="1" Content="✕"
+              Style="{StaticResource EdWindowCloseButton}"
+              HorizontalAlignment="Right" VerticalAlignment="Center"
+              Margin="0,0,8,0" Click="OnCloseClick" />
+    </Grid>
+
+    <ScrollViewer x:Name="ConsoleScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="12,0,12,8">
+      <StackPanel x:Name="SectionsPanel">
+
+        <!-- ============================ 模式选择 ============================
+             普通模式 = 完整赛事流程（赛前信息 + 赛程 BP）；摸金模式 = 简化直播流程
+             （清空普通赛程/赛前信息，只留倒计时 + 当前上场 + 三状态控件）。
+             点按钮只调 MainWindow 的二次确认入口，状态本身只有一个来源（主窗口的当前模式），
+             这里按它刷选中态，不存第二份。 -->
+        <TextBlock Text="模式选择" Style="{StaticResource EdHeaderText}" Margin="0,2,0,4" />
+        <Border Style="{StaticResource EdCard}" Padding="8">
+          <StackPanel>
+            <TextBlock Style="{StaticResource EdDimText}" TextWrapping="Wrap" Margin="0,0,0,8"
+                       Text="普通模式用于完整赛事流程；摸金模式会清空普通模式的赛程与赛前信息，只保留倒计时、当前上场与播放控制。切换需要二次确认。" />
+            <WrapPanel Orientation="Horizontal">
+              <Button x:Name="NormalModeButton" Content="普通模式" MinWidth="180" Margin="0,0,6,0"
+                      Style="{StaticResource EdToolButton}" Click="OnNormalModeClick" />
+              <Button x:Name="LootModeButton" Content="摸金模式" MinWidth="180" Margin="0,0,6,0"
+                      Style="{StaticResource EdToolButton}" Click="OnLootModeClick" />
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- ============================ 编辑 ============================
+             三个独立按钮各开一个非模态窗口；内容仍在 RulesEditor / GameInfoEditor /
+             OverlayEditorWindow，控制台里不再内嵌大块编辑区。 -->
+        <TextBlock Text="编辑" Style="{StaticResource EdHeaderText}" Margin="0,2,0,4" />
+        <Border Style="{StaticResource EdCard}" Padding="8">
+          <StackPanel>
+            <TextBlock Style="{StaticResource EdDimText}" TextWrapping="Wrap" Margin="0,0,0,8"
+                       Text="规则编辑、游戏信息编辑与控件编辑各自在独立窗口中打开，关闭窗口后回到控制台。" />
+            <WrapPanel Orientation="Horizontal">
+              <Button x:Name="OpenRulesButton" Content="规则编辑" MinWidth="180" Margin="0,0,6,0"
+                      Style="{StaticResource EdToolButton}" Click="OnOpenRulesClick" />
+              <Button x:Name="OpenGameInfoButton" Content="游戏信息编辑" MinWidth="180" Margin="0,0,6,0"
+                      Style="{StaticResource EdToolButton}" Click="OnOpenGameInfoClick" />
+              <!-- overlay 编辑：独立编辑器窗口（1.0.33）。与规则 / 游戏信息编辑同级同排、同一套 EdToolButton；
+                   点击只打开一个非模态窗口，编辑结果在窗口关闭 / 保存时写 project.json。 -->
+              <Button x:Name="OpenOverlayEditButton" Content="控件编辑" MinWidth="180" Margin="0,0,6,0" Style="{StaticResource EdToolButton}" Click="OnOpenOverlayEditClick" />
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- ============================ 输出 ============================ -->
+        <TextBlock x:Name="OutputHeader" Text="输出" Style="{StaticResource EdHeaderText}" Margin="0,12,0,4" />
+        <Border Style="{StaticResource EdCard}" Padding="8">
+          <StackPanel>
+            <!-- 输出设置：录制 / 推流**各有一套**帧率与分辨率（1.0.16 起）。
+                 默认录制 30fps·1080p、推流 60fps·1080p；合成层按 max(录制, 推流) 出帧。
+                 按钮由 ConsoleWindow.xaml.cs 按工程设置建与画（复用 EdBoButton + 代码刷选中态），
+                 控件上不存第二份状态。 -->
+            <Grid Margin="0,0,0,8">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+
+              <TextBlock Grid.Row="0" Grid.Column="0" Text="录制" Style="{StaticResource EdTextBase}"
+                         VerticalAlignment="Center" Margin="0,0,8,4" />
+              <StackPanel x:Name="RecordFpsPanel" Grid.Row="0" Grid.Column="1" Orientation="Horizontal"
+                          VerticalAlignment="Center" Margin="0,0,8,4" />
+              <StackPanel x:Name="RecordResolutionPanel" Grid.Row="0" Grid.Column="2" Orientation="Horizontal"
+                          VerticalAlignment="Center" Margin="0,0,0,4" />
+
+              <TextBlock Grid.Row="1" Grid.Column="0" Text="推流" Style="{StaticResource EdTextBase}"
+                         VerticalAlignment="Center" Margin="0,0,8,0" />
+              <StackPanel x:Name="StreamFpsPanel" Grid.Row="1" Grid.Column="1" Orientation="Horizontal"
+                          VerticalAlignment="Center" Margin="0,0,8,0" />
+              <StackPanel x:Name="StreamResolutionPanel" Grid.Row="1" Grid.Column="2" Orientation="Horizontal"
+                          VerticalAlignment="Center" />
+            </Grid>
+            <TextBlock x:Name="ComposeHintText" Style="{StaticResource EdDimText}" Margin="0,0,0,8" TextWrapping="Wrap" />
+            <WrapPanel Orientation="Horizontal">
+              <Button x:Name="RecordButton" Content="开始录制" MinWidth="150" Margin="0,0,6,6"
+                      Style="{StaticResource EdToolButton}" Click="OnRecordClick" />
+              <Button x:Name="MonitorButton" Content="监听：关" MinWidth="150" Margin="0,0,6,6"
+                      Style="{StaticResource EdToolButton}" Click="OnMonitorClick" />
+              <Button x:Name="OpenRecordingFolderButton" Content="打开录制目录" MinWidth="150" Margin="0,0,6,6"
+                      Style="{StaticResource EdToolButton}" Click="OnOpenRecordingFolderClick" />
+              <Button x:Name="ExportScheduleButton" Content="导出赛程" MinWidth="150" Margin="0,0,6,6"
+                      Style="{StaticResource EdToolButton}" Click="OnExportScheduleClick" />
+              <Button x:Name="ExportScheduleExcelButton" Content="导出 Excel" MinWidth="150" Margin="0,0,6,6"
+                      Style="{StaticResource EdToolButton}" Click="OnExportScheduleExcelClick" />
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- ============================ 系统与诊断 ============================ -->
+        <TextBlock Text="系统与诊断" Style="{StaticResource EdHeaderText}" Margin="0,12,0,4" />
+        <Border Style="{StaticResource EdCard}" Padding="8">
+          <WrapPanel Orientation="Horizontal">
+            <Button x:Name="BundleButton" Content="导出诊断包" MinWidth="150" Margin="0,0,6,6"
+                    Style="{StaticResource EdToolButton}" Click="OnExportBundleClick" />
+            <Button x:Name="IntegrityHelpButton" Content="完整性 / 迁移引导" MinWidth="150" Margin="0,0,6,6"
+                    Style="{StaticResource EdToolButton}" Click="OnIntegrityHelpClick" />
+          </WrapPanel>
+        </Border>
+
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- 状态条：和主窗口状态栏同源，方便在这个窗口里也能看到操作结果 -->
+    <Border Grid.Row="2" Background="{StaticResource EdPanelBg}" BorderThickness="0,1,0,0"
+            BorderBrush="{StaticResource EdBorder}" Padding="12,6">
+      <TextBlock x:Name="ConsoleStatusText" Style="{StaticResource EdDimText}" TextTrimming="CharacterEllipsis"
+                 Text="控制台已就绪。" />
+    </Border>
+  </Grid>
+</Window>

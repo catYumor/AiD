@@ -1,0 +1,80 @@
+﻿<Window x:Class="EsportsDirector.UI.PickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="选择"
+        Width="620"
+        Height="470"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        Background="{StaticResource EdWindowBg}"
+        Foreground="{StaticResource EdText}"
+        FontFamily="Microsoft YaHei UI, Segoe UI"
+        FontSize="{StaticResource EdFontBody}">
+  <Grid Background="{StaticResource EdWindowBg}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="36" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!-- 顶部拖动区：没有背景条、没有下边框，不是第二条标题栏 -->
+    <Grid x:Name="PickerChrome" Grid.Row="0" Background="Transparent">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+
+      <TextBlock x:Name="ChromeTitle"
+                 Grid.Column="0"
+                 Text="选择"
+                 Style="{StaticResource EdDisplayText}"
+                 Margin="12,0,0,0"
+                 VerticalAlignment="Center" />
+
+      <Button x:Name="ChromeCloseButton"
+              Grid.Column="1"
+              Content="✕"
+              Style="{StaticResource EdWindowCloseButton}"
+              HorizontalAlignment="Right"
+              VerticalAlignment="Center"
+              Margin="0,0,8,0"
+              Click="OnCloseClick" />
+    </Grid>
+
+    <Border Grid.Row="1" Margin="8" Padding="12"
+            Background="{StaticResource EdPanelBg}"
+            BorderBrush="{StaticResource EdBorderSoft}"
+            BorderThickness="1"
+            CornerRadius="0">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="HeaderText"
+               Grid.Row="0"
+               Margin="0,0,0,8"
+               Style="{StaticResource EdBodyText}" />
+
+        <ListBox x:Name="ItemList"
+                 Grid.Row="1"
+                 Style="{StaticResource EdListBox}"
+                 ItemContainerStyle="{StaticResource EdListBoxItem}"
+                 MouseDoubleClick="OnItemDoubleClick" />
+
+        <StackPanel Grid.Row="2" Margin="0,10,0,0">
+          <StackPanel x:Name="OptionsPanel" Orientation="Vertical" />
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button x:Name="RescanButton" Content="重新扫描" Style="{StaticResource EdButton}" Margin="0,0,8,0" Click="OnRescanClick" />
+            <Button Content="取消" Style="{StaticResource EdButton}" Margin="0,0,8,0" IsCancel="True" Click="OnCancelClick" />
+            <Button Content="确定" Style="{StaticResource EdAccentButton}" IsDefault="True" Click="OnOkClick" />
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

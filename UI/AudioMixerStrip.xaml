@@ -1,0 +1,78 @@
+<UserControl x:Class="EsportsDirector.UI.AudioMixerStrip"
+             x:Name="Strip"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:EsportsDirector.UI"
+             Width="88">
+  <Border Style="{StaticResource EdCard}" Background="{StaticResource EdPanelAlt}" Margin="2" Padding="4">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+
+      <!-- 名字行固定 30px（两行 11pt）：主输出与每一路源的**标签行高完全一致**，
+           推子起点因此永远对齐；超长名字直接省略，不再把某一路的推子往下推。 -->
+      <Grid x:Name="NameRow" Grid.Row="0" Height="30">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0"
+                   Text="{Binding DisplayName}"
+                   Style="{StaticResource EdTextBase}"
+                   FontSize="{StaticResource EdFontCaption}"
+                   FontWeight="SemiBold"
+                   TextWrapping="Wrap"
+                   MaxHeight="30" />
+        <Button x:Name="RemoveButton"
+                Grid.Column="1"
+                Content="✕"
+                Padding="3,0"
+                Margin="2,0,0,0"
+                FontSize="{StaticResource EdFontMicro}"
+                VerticalAlignment="Top"
+                Style="{StaticResource EdButton}"
+                Click="OnRemoveClick" />
+      </Grid>
+
+      <Grid Grid.Row="1" Margin="0,2,0,0">        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Slider x:Name="FaderSlider"
+                Grid.Column="0"
+                Style="{StaticResource EdFader}"
+                Width="16"
+                Height="{Binding FaderHeight, ElementName=Strip}"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Center"
+                Value="{Binding FaderPosition, Mode=TwoWay}" />
+        <local:LevelMeterControl Grid.Column="1"
+                                 Width="10"
+                                 Height="{Binding FaderHeight, ElementName=Strip}"
+                                 Margin="2,0,0,0"
+                                 VerticalAlignment="Top"
+                                 Meter="{Binding Meter}" />
+      </Grid>
+
+      <TextBlock x:Name="VolumeTextBlock"
+                 Grid.Row="2"
+                 Text="{Binding VolumeText}"
+                 Style="{StaticResource EdTextBase}"
+                 FontSize="{StaticResource EdFontCaption}"
+                 HorizontalAlignment="Center"
+                 Margin="0,3,0,2" />
+
+      <ToggleButton x:Name="MuteToggleButton"
+                    Grid.Row="3"
+                    Content="{Binding MuteText}"
+                    IsChecked="{Binding Muted, Mode=TwoWay}"
+                    Style="{StaticResource EdMuteToggle}"
+                    Height="20"
+                    HorizontalAlignment="Stretch" />
+    </Grid>
+  </Border>
+</UserControl>

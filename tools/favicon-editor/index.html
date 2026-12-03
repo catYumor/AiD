@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AiD Pixel Favicon</title>
+<link rel="stylesheet" href="style.css">
+<link id="faviconLink" rel="icon" type="image/png">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="wordmark">AiD</span>
+    <span class="slash">/</span>
+    <span class="title">PIXEL FAVICON</span>
+  </div>
+  <div class="top-meta">
+    <span id="dimsMeta">32 × 32</span>
+    <span class="dot"></span>
+    <span id="colorsMeta">0 colors</span>
+  </div>
+</header>
+
+<main class="workbench">
+  <aside class="rail left">
+    <section class="section">
+      <h2>工具</h2>
+      <div class="tool-list" role="toolbar" aria-label="绘制工具">
+        <button class="tool active" data-tool="brush" title="画笔 (B)"><span>画笔</span><kbd>B</kbd></button>
+        <button class="tool" data-tool="eraser" title="橡皮 (E)"><span>橡皮</span><kbd>E</kbd></button>
+        <button class="tool" data-tool="fill" title="填充 (G)"><span>填充</span><kbd>G</kbd></button>
+        <button class="tool" data-tool="pick" title="取色 (I)"><span>取色</span><kbd>I</kbd></button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>当前颜色</h2>
+      <div class="current-color">
+        <span id="currentSwatch" class="swatch large"></span>
+        <div class="color-fields">
+          <label class="field-label">HEX
+            <input id="hexInput" type="text" value="#FFFFFF" maxlength="7" spellcheck="false">
+          </label>
+          <div class="color-trigger" title="打开色盘">
+            <span id="colorTrigger" class="color-trigger-fill"></span>
+            <input id="colorInput" type="color" value="#FFFFFF" aria-label="选择笔刷颜色">
+          </div>
+        </div>
+      </div>
+      <div id="palette" class="palette" aria-label="色盘"></div>
+      <div class="palette-note">点击色块设为笔刷；可在右侧把当前色加入常用色。</div>
+      <div class="recent-row">
+        <h3>最近使用</h3>
+        <div id="recent" class="recent"></div>
+      </div>
+    </section>
+
+    <section class="section shortcuts">
+      <h2>快捷键</h2>
+      <p><kbd>B</kbd> 画笔 <kbd>E</kbd> 橡皮 <kbd>G</kbd> 填充 <kbd>I</kbd> 取色</p>
+      <p><kbd>Ctrl</kbd> + <kbd>Z</kbd> 撤销 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> 重做</p>
+      <p><kbd>右键</kbd> 橡皮擦除</p>
+    </section>
+  </aside>
+
+  <section class="stage">
+    <div class="stage-bar">
+      <span id="stageHint">左键绘制 · 右键擦除 · 拖动连续绘制</span>
+      <div class="zoom-control">
+        <label for="zoom">显示格子</label>
+        <input id="zoom" type="range" min="2" max="48" value="18" aria-label="显示格子大小">
+        <output id="zoomOut">18px</output>
+        <button id="fitBtn" class="quiet" title="按窗口适配">适配</button>
+      </div>
+    </div>
+    <div id="canvasWrap" class="canvas-wrap">
+      <canvas id="gridCanvas" width="576" height="576" aria-label="像素画布"></canvas>
+      <div id="hoverInfo" class="hover-info">—</div>
+    </div>
+    <div class="stage-foot">
+      <div class="histogram">
+        <span class="label">画布</span>
+        <span id="canvasMeta">32 × 32</span>
+        <span class="dot"></span>
+        <span class="label">显示</span>
+        <span id="cellMeta">18 px / 格</span>
+      </div>
+      <div class="history">
+        <button id="undoBtn" class="quiet">撤销</button>
+        <button id="redoBtn" class="quiet">重做</button>
+        <button id="clearBtn" class="quiet danger">清空</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="rail right">
+    <section class="section">
+      <h2>画布</h2>
+      <div class="size-row">
+        <label class="mini-field">宽 <input id="widthInput" type="number" min="1" max="256" value="32"></label>
+        <label class="mini-field">高 <input id="heightInput" type="number" min="1" max="256" value="32"></label>
+      </div>
+      <div class="presets">
+        <button class="quiet" data-preset="16">16</button>
+        <button class="quiet" data-preset="32">32</button>
+        <button class="quiet" data-preset="48">48</button>
+        <button class="quiet" data-preset="64">64</button>
+      </div>
+      <label class="check"><input id="gridToggle" type="checkbox" checked> 显示网格</label>
+      <p class="help">像素尺寸决定导出的 favicon 大小；显示格子只影响编辑视图，二者不需要一致。</p>
+    </section>
+
+    <section class="section">
+      <h2>实时预览</h2>
+      <div class="previews">
+        <figure><span class="preview-box"><canvas id="preview16" width="16" height="16"></canvas></span><figcaption>16</figcaption></figure>
+        <figure><span class="preview-box"><canvas id="preview32" width="32" height="32"></canvas></span><figcaption>32</figcaption></figure>
+        <figure><span class="preview-box"><canvas id="preview48" width="48" height="48"></canvas></span><figcaption>48</figcaption></figure>
+      </div>
+      <button id="importBtn" class="outline">导入 PNG</button>
+      <input id="fileInput" type="file" accept="image/png,image/webp" hidden>
+    </section>
+
+    <section class="section">
+      <h2>导出</h2>
+      <div class="export-row">
+        <button id="exportPng" class="primary">PNG</button>
+        <button id="exportIco" class="primary">ICO</button>
+      </div>
+      <p class="help">PNG 按当前像素尺寸导出；ICO 同时包含 16 / 32 / 48 三个尺寸。</p>
+      <button id="savePalette" class="outline">把当前色加入常用</button>
+    </section>
+
+    <section class="section status-section">
+      <h2>状态</h2>
+      <p id="statusText" class="status-text" role="status">就绪</p>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span>AI D PIXEL FAVICON</span>
+  <span>本地工具 · 不上传任何图片</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

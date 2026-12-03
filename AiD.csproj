@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- 閻╊喗鐖ｅ鍡樼仸鐎规艾婀?19041閿涘湹indows 10 2004閿涘鈧奔绗夐弰?22621閿涙俺绻栭弽?Windows 10 閻ㄥ嫭婧€閸ｃ劋绡冮懗鍊熺獓閿?
+         娴狅絼鐜弰?20348+ 閹靛秵婀侀惃?API閿涘湜sBorderRequired閵嗕笩raphicsCaptureAccess閵嗕箑ryCreateFromWindowId閿?
+         娑撳秷鍏橀惄瀛樺复閻?閳ユ柡鈧?鐎瑰啩婊戠€佃婀幍鎾冲瘶鎼存梻鏁ら張顒佹降娑旂喐妫ら弫鍫礉瀹告彃婀禒锝囩垳闁插本鏁為弰搴涒偓?-->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>AiD</AssemblyName>
+    <RootNamespace>EsportsDirector</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>favicon.ico</ApplicationIcon>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+
+    <Version>5.0.0</Version>
+    <InformationalVersion>5.0.0</InformationalVersion>
+    <FileVersion>5.0.0.0</FileVersion>
+    <AssemblyVersion>5.0.0.0</AssemblyVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>AiD</Product>
+    <Description>閹?OBS 閺嬭埖鐎柌宥呭晸閻ㄥ嫮鏁哥粩鐐差嚤閹绢厾鈻兼惔蹇ョ窗缁愭褰涢悽濠氭桨閹规洘宕?+ 婢舵俺鐭鹃棅鎶筋暥鏉堟挸鍙嗛幑鏇熷磸閿涘牊鐦″┃鎰缁斿鐓堕柌蹇ョ礆</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" SubType="Designer" Generator="MSBuild:Compile" />
+    <Resource Include="favicon.ico" />
+    <Resource Include="NULL.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- overlay閿涘牏鏁剧敮鍐ㄥ敶閸欑姴濮炵仦鍌︾礆閻?17 瀵?bpui 閻喛鍋嗙槐鐘虫綏閿涙矮缍旀稉鍝勭サ閸忋儴绁┃鎰椽鏉?exe閿涘奔绗夋笟婵婄閺佺増宓侀惄顔肩秿閵?-->
+    <EmbeddedResource Include="Resources\overlay\bpui\*.png" />
+    <EmbeddedResource Include="Resources\overlay\trait\**\*.png" />
+    <!-- 1.0.76：天赋卡最终天赋图标（8 张，80×80 白色线描透明底；wiki 人格图标）编进 exe。 -->
+    <EmbeddedResource Include="Resources\talents\*.png" />
+    <EmbeddedResource Include="Resources\overlay\fonts\AlibabaPuHuiTi-3-105-Heavy.ttf"
+                      LogicalName="AiD.Resources.overlay.fonts.AlibabaPuHuiTi-3-105-Heavy.ttf" />
+
+    <!-- 3.2.5 开源素材清理：不再嵌入第三方字体；overlay 使用系统字体回退链。 -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="Vortice.Direct3D11" Version="3.8.3" />
+    <PackageReference Include="Vortice.DXGI" Version="3.8.3" />
+    <PackageReference Include="Vortice.MediaFoundation" Version="3.8.3" />
+  </ItemGroup>
+
+</Project>
+
+
+

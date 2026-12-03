@@ -1,0 +1,1514 @@
+{
+  "version": 1,
+  "rules": {
+    "name": "默认规则（RULE.docx）",
+    "bos": [
+      {
+        "number": 1,
+        "steps": [
+          {
+            "id": "fc1ff83e06da4b29b0e54d6006b6fbb0",
+            "action": "PickCamp",
+            "half": "Upper",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "deeb2ca1cdef45d08f39182567f7749c",
+            "action": "BanMap",
+            "half": "Upper",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "dca99a3dc5e045cfb9929e6cef1f7226",
+            "action": "BanMap",
+            "half": "Upper",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "c77484f72f444f6c81add9365f50e404",
+            "action": "PickMap",
+            "half": "Upper",
+            "actor": "Home",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "13a6a1c980764b4e87fb7c4d4daf5a89",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "3fdf7f0af665474495f8393a1fbf0fce",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": true
+          },
+          {
+            "id": "578a2058441c4b759cf80c49cc48be86",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "43ea671ece764a3abaa0cfd21cb53ca8",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "eccaaa486feb4b7196235b33681b75b4",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "ce0ade337ed94378989aace4d4449901",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "4d97e23882ea419687a33b2c40cb4d05",
+            "action": "DistributeChara",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 4,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "a7dab1b6c038480ea54887664e7572ac",
+            "action": "PickSurTalent",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "a1caed069d5340ad8f244096b550f7ac",
+            "action": "PickHun",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "442904912a5041f3b4dd7eead85b16bf",
+            "action": "PickHunTalent",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 40,
+            "globalBan": false
+          },
+          {
+            "id": "39ddffd8d60b412eaf6dfb9e605b35db",
+            "action": "PickCamp",
+            "half": "Lower",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "75e1a545917c4f21b8fba2847630d4de",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "a0c037d59d3248efab5898c417a543be",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": true
+          },
+          {
+            "id": "246f3b3c0bdb4968ad25788a415be2a2",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "162a9fc7ac1f4b8e8cd688d96c7f923e",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "60ebda70a9d44a4a98d13f3bae6bdcbe",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "cc3e6de9fcfe4abaaf3caf5805247da6",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "a3880791e0b0400c99f9639754f34c3d",
+            "action": "DistributeChara",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 4,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "d6de09c3e64b4eeabd29c675240f0238",
+            "action": "PickSurTalent",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "2e5ed4a7577948e6ab2378f47e048898",
+            "action": "PickHun",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "817c75b617854c77868974c36eb64ed2",
+            "action": "PickHunTalent",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 40,
+            "globalBan": false
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "steps": [
+          {
+            "id": "6a355198ea3a41898ad6e8806cc0998d",
+            "action": "PickCamp",
+            "half": "Upper",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "3f5da128598b497f99b9841748bc95b9",
+            "action": "BanMap",
+            "half": "Upper",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "5a0f1b6b34ec40c6bfa7290a0c990e0d",
+            "action": "PickMap",
+            "half": "Upper",
+            "actor": "Home",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "63210110e6d743d1882d3d7d96d1e61b",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "2ea495ae519d455495654a1a6e124848",
+            "action": "BanHun",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "f304803bc32541988691dc4bf5eeff44",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": true
+          },
+          {
+            "id": "a5264aaf64b64c289b89f0b36dd0762a",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "e1617f02698e4e34b05cd52a6d499716",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "00f612b43c9448e990f7a8a2037cffbd",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "9a3bcc49a8c34f6897cb9198c23324da",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "a1d1d426afde46bf8bb84e4ce2079751",
+            "action": "DistributeChara",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 4,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "b31cc4dafe4d476298632f6d472851fe",
+            "action": "PickSurTalent",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "71f72c3432e2482ea5da489fdd67ee6d",
+            "action": "PickHun",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "ff0e3e2f629b4e0ca11c7c45d5f844ac",
+            "action": "PickHunTalent",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 40,
+            "globalBan": false
+          },
+          {
+            "id": "7688dbf80cdc4492b4a8ddb03cdd2409",
+            "action": "PickCamp",
+            "half": "Lower",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "221452763b7f4027ae050527189d1525",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "fcc807219a3347359c32b9914e5213cf",
+            "action": "BanHun",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "dd7c5d4d896547ccadd960126d70576f",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": true
+          },
+          {
+            "id": "beef0e0eddb44adfa7237f5182b5218b",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "c740f2874c0e4b8c995ca8f20fb2e9e1",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "efd25cd70de343f288e849ae99e12de3",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "3d8fcd35899d40da9e1f5c75247984cf",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "ee82ee4629934d7d97f477d48ec0da86",
+            "action": "DistributeChara",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 4,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "14164c29e18043958ce29980b3d4920f",
+            "action": "PickSurTalent",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "7c2688a7b3cb45fda6fcdac39683ba0c",
+            "action": "PickHun",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "ef5e3ae422c042fa8c759ddcd110f363",
+            "action": "PickHunTalent",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 40,
+            "globalBan": false
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "steps": [
+          {
+            "id": "5cc5d0fba7d84289bf8c62742171973f",
+            "action": "PickCamp",
+            "half": "Upper",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "cc4312e06eb9469ab5bcb9f7c740040c",
+            "action": "BanMap",
+            "half": "Upper",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "43f469af7f5347c58020f39f6c02bf00",
+            "action": "PickMap",
+            "half": "Upper",
+            "actor": "Home",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "f771e8fe8cc74e1b81aa35523534194b",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "60f9e9a4f3d24db9bb427828169f42e5",
+            "action": "BanHun",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "f4054a63b83244beb888bcbc4dc67ec8",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": true
+          },
+          {
+            "id": "1910006fc20f40b89591eadbe5fde176",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "66b1cb22ed0f4c5eacf0287c04ea3f55",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "673a2a0bee904f63b961ed0e9fe52f47",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "87325e4a039e44a7949b8ada30383664",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "df730cf0df784ff281b927e200f3b62c",
+            "action": "DistributeChara",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 4,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "103dbc84c5564805935de6ab20307a89",
+            "action": "PickSurTalent",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "b1b796bd434f4a4ba2794debec7fe3c8",
+            "action": "PickHun",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "b1d8ed7bfbab42fa966f1c7b61ef2e6c",
+            "action": "PickHunTalent",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 40,
+            "globalBan": false
+          },
+          {
+            "id": "bb740d95bb114eebb36df4312b75ed83",
+            "action": "PickCamp",
+            "half": "Lower",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "dcff3eb9074e4359822ae89383095a64",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "0ef05195692148eba5087d4cd7a2ae1a",
+            "action": "BanHun",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "6b089f6d20cf4a13a166200faea9ab07",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": true
+          },
+          {
+            "id": "132ee2ffba2941adb6f47e62bc61e64c",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "ec0772deb53d481fb9f40a7a4d1b1eb7",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "6687ff5323994c149c9ef0e6204d5a0b",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "34b3e65f8ea9477397b51ce901be0b02",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "e1e0b7b64b5740faa35dacacfac339bc",
+            "action": "DistributeChara",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 4,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "98297fa2fabb45d5a58b4e32fac8596d",
+            "action": "PickSurTalent",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "d2465e72825648d5a8798efd8b8ae3d2",
+            "action": "PickHun",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "e58904f66408441387d1e37dbbc9d709",
+            "action": "PickHunTalent",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 40,
+            "globalBan": false
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "steps": [
+          {
+            "id": "cdd900a4f9034a8684f01f1014adb964",
+            "action": "PickCamp",
+            "half": "Upper",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "2cd471165e0f44b99dbca8b5113d5601",
+            "action": "PickMap",
+            "half": "Upper",
+            "actor": "Home",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "a12058937ef940749a01724f846ac7b5",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "9d35ed0425474645be06561c6b8ca65b",
+            "action": "BanHun",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "4cab6459e2d743268125d36fb539c3cd",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": true
+          },
+          {
+            "id": "00de634c107f428f8808310ec537fd08",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "50d3672e632647aea8aa7cd53e214b06",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "4455acbde7894e79b1fe738188c097eb",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "fdf5547a671c4b0288a55c1ee3c6117a",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "1d04857b24e34eb3864e22eca24c515a",
+            "action": "DistributeChara",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 4,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "43cf6a414a9b456aae86e064e50e1a36",
+            "action": "PickSurTalent",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "2e500115b7ab467283d45f0d3ebc8029",
+            "action": "PickHun",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "ff2e8ceb9b934be8bc4afe0bf4ae64e6",
+            "action": "PickHunTalent",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 40,
+            "globalBan": false
+          },
+          {
+            "id": "367d21a150414f75af565cc5a6eb2883",
+            "action": "PickCamp",
+            "half": "Lower",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "947cc2fe51514f0494d735c59ac4bcdb",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "36fa21c9f9a94decabac7256c533886b",
+            "action": "BanHun",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "af296a14d5b34226862aafbd403ba07e",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": true
+          },
+          {
+            "id": "209ca56c7e2e49849f57435030672762",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "216daa45f22e4cba9803c7f574d4e5df",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "5775e0ca9aa240658437134cc77bd337",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "64fcfff681174df389175dc7762c1053",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "a39007910cc74a58803eb9c258b0ff13",
+            "action": "DistributeChara",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 4,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "fe831948cf254cfca415ea2239323962",
+            "action": "PickSurTalent",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "cbf7733d91ed4ffbb510676569ded5a3",
+            "action": "PickHun",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "60cf6bb000164de587f2cba97dbcf8c5",
+            "action": "PickHunTalent",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 40,
+            "globalBan": false
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "steps": [
+          {
+            "id": "ca0c4d7c4a3b4b60bf38b078db095a71",
+            "action": "PickCamp",
+            "half": "Upper",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "2ce8d9fc77f74862ab3f0f8d078666be",
+            "action": "PickMap",
+            "half": "Upper",
+            "actor": "Home",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "3dbdd403c6914a378ced1421f3a04feb",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "1a5a48b4307a4418be7412edfa535a3f",
+            "action": "BanHun",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "85c3f0624bd6460e9ea9d2857eff14e0",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": true
+          },
+          {
+            "id": "a25e54caf1144245b883904f07373e0d",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "534969113bc646b3a223795d1274efd9",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "de290fc41d8841f9a1ca4400f09dfe81",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "157a55988d4a415984e3174e83cfb899",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "adbd0d3eef8741fa81133983c77bb304",
+            "action": "DistributeChara",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 4,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "3c72855d8fae42a7bc4713c92aca4294",
+            "action": "PickSurTalent",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "0f1fcb29bdf84284abd5b5c4fc9476d9",
+            "action": "PickHun",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "723e4584b40c49f1842e915043194e89",
+            "action": "PickHunTalent",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 40,
+            "globalBan": false
+          },
+          {
+            "id": "a77bc4382e034a86b6f9d8fd6dba9a9a",
+            "action": "PickCamp",
+            "half": "Lower",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "5edb8cb7209d4fd083ba1e466a826cbb",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "efabaaad93834cbb8ccea6bcf0296509",
+            "action": "BanHun",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "e8fb7eccb4f44463b182d1fb1c86db78",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": true
+          },
+          {
+            "id": "c5016826d1c04802ad3b747fe9d8733d",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "0377c00b551e415fb846ca62acaa8349",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "67589b20996a4ff9a9f042a16d019ecd",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "08e36f56053641d9afa156e5ccd28bde",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "ebc335fb64d5492082d99127fe498c40",
+            "action": "DistributeChara",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 4,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "581715882e82459daad7f258aaa7d402",
+            "action": "PickSurTalent",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "41eee4a8e0be4602a2d25408d191d458",
+            "action": "PickHun",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "46d97e4bc36a4aacb5d4e0a794c11ee0",
+            "action": "PickHunTalent",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 40,
+            "globalBan": false
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "steps": [
+          {
+            "id": "6bd1a70b9b4b4b16b68c5d6d7ab61735",
+            "action": "PickCamp",
+            "half": "Upper",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "68a105baef594f748d72f6d9ca9116cd",
+            "action": "PickMap",
+            "half": "Upper",
+            "actor": "Home",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "4f7e77fb63234c6cbcb7f87a3b73706b",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "309bee74dc894b579195ad44e8ab42ba",
+            "action": "BanHun",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "07848bdc31544dc995a52d4e26ce0b80",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": true
+          },
+          {
+            "id": "6430e4bcd40444be8049658762352a2d",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "ea048c46ec854a358a4c0fc508bfa447",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "1f04cbca705a4f77b48657c8f82361f2",
+            "action": "BanSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "51287dec62c24eab8b87fc8944a26c3a",
+            "action": "PickSur",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "608c407031e34914a9cf199cb22fc1f8",
+            "action": "DistributeChara",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 4,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "df9bea95f79a41748fb83961b35c262b",
+            "action": "PickSurTalent",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "bcbe997a448541d8aaace58d1bd6824f",
+            "action": "PickHun",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "49aa147a24ee4ff4a38140ef8ffbd6c8",
+            "action": "PickHunTalent",
+            "half": "Upper",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 40,
+            "globalBan": false
+          },
+          {
+            "id": "b2ecefcfcc054ce0844be10b5e246e70",
+            "action": "PickCamp",
+            "half": "Lower",
+            "actor": "None",
+            "count": 1,
+            "globalBan": false
+          },
+          {
+            "id": "a1cab21097004b1ebce88cd59fcaf498",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "0e669f2b564b4770ae6158aacc043e50",
+            "action": "BanHun",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "a390c0047a5e4203b4541271d9e22713",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": true
+          },
+          {
+            "id": "6f7574a5f2844f578053159bd0699f4f",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "22797e3fb99e42858f812695fd308064",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "68b74481e2244d56a6f5c82429c8de54",
+            "action": "BanSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "50aeda2806d6481db13c6e5d0a33856f",
+            "action": "PickSur",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "53045ce64200496f9fdc627a4b687c04",
+            "action": "DistributeChara",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 4,
+            "seconds": 30,
+            "globalBan": false
+          },
+          {
+            "id": "b32faf396ee14b7e91d262ad3013c278",
+            "action": "PickSurTalent",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Sur",
+            "count": 2,
+            "seconds": 60,
+            "globalBan": false
+          },
+          {
+            "id": "74a300d6d14b4078bf6d2ce2ea1c45a3",
+            "action": "PickHun",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 1,
+            "seconds": 30,
+            "globalBan": true
+          },
+          {
+            "id": "77b35bc3600a477885dbf4a9c9452cdb",
+            "action": "PickHunTalent",
+            "half": "Lower",
+            "actor": "Any",
+            "camp": "Hun",
+            "count": 2,
+            "seconds": 40,
+            "globalBan": false
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,589 @@
+{
+  "version": 1,
+  "defaultsVersion": 1,
+  "survivors": [
+    {
+      "id": "sur:调香师",
+      "name": "调香师",
+      "image": "images\\characters\\survivors\\tiaoxiangshi.png",
+      "fullImage": "images\\characters\\survivors\\full\\tiaoxiangshi.png"
+    },
+    {
+      "id": "sur:画家",
+      "name": "画家",
+      "image": "images\\characters\\survivors\\huajia.png",
+      "fullImage": "images\\characters\\survivors\\full\\huajia.png"
+    },
+    {
+      "id": "sur:记者",
+      "name": "记者",
+      "image": "images\\characters\\survivors\\jizhe.png",
+      "fullImage": "images\\characters\\survivors\\full\\jizhe.png"
+    },
+    {
+      "id": "sur:昆虫学者",
+      "name": "昆虫学者",
+      "image": "images\\characters\\survivors\\kunchongxuezhe.png",
+      "fullImage": "images\\characters\\survivors\\full\\kunchongxuezhe.png"
+    },
+    {
+      "id": "sur:魔术师",
+      "name": "魔术师",
+      "image": "images\\characters\\survivors\\moshushi.png",
+      "fullImage": "images\\characters\\survivors\\full\\moshushi.png"
+    },
+    {
+      "id": "sur:前锋",
+      "name": "前锋",
+      "image": "images\\characters\\survivors\\qianfeng.png",
+      "fullImage": "images\\characters\\survivors\\full\\qianfeng.png"
+    },
+    {
+      "id": "sur:舞女",
+      "name": "舞女",
+      "image": "images\\characters\\survivors\\wunv.png",
+      "fullImage": "images\\characters\\survivors\\full\\wunv.png"
+    },
+    {
+      "id": "sur:幸运儿",
+      "name": "幸运儿",
+      "image": "images\\characters\\survivors\\xingyuner.png",
+      "fullImage": "images\\characters\\survivors\\full\\xingyuner.png"
+    },
+    {
+      "id": "sur:园丁",
+      "name": "园丁",
+      "image": "images\\characters\\survivors\\yuanding.png",
+      "fullImage": "images\\characters\\survivors\\full\\yuanding.png"
+    },
+    {
+      "id": "sur:病患",
+      "name": "病患",
+      "image": "images\\characters\\survivors\\binghuan.png",
+      "fullImage": "images\\characters\\survivors\\full\\binghuan.png"
+    },
+    {
+      "id": "sur:法罗女士",
+      "name": "法罗女士",
+      "image": "images\\characters\\survivors\\faluonvshi.png",
+      "fullImage": "images\\characters\\survivors\\full\\faluonvshi.png"
+    },
+    {
+      "id": "sur:火灾调查员",
+      "name": "火灾调查员",
+      "image": "images\\characters\\survivors\\huozai-diaochayuan.png",
+      "fullImage": "images\\characters\\survivors\\full\\huozai-diaochayuan.png"
+    },
+    {
+      "id": "sur:教授",
+      "name": "教授",
+      "image": "images\\characters\\survivors\\jiaoshou.png",
+      "fullImage": "images\\characters\\survivors\\full\\jiaoshou.png"
+    },
+    {
+      "id": "sur:拉拉队员",
+      "name": "拉拉队员",
+      "image": "images\\characters\\survivors\\laladuiyuan.png",
+      "fullImage": "images\\characters\\survivors\\full\\laladuiyuan.png"
+    },
+    {
+      "id": "sur:木偶师",
+      "name": "木偶师",
+      "image": "images\\characters\\survivors\\muoushi.png",
+      "fullImage": "images\\characters\\survivors\\full\\muoushi.png"
+    },
+    {
+      "id": "sur:囚徒",
+      "name": "囚徒",
+      "image": "images\\characters\\survivors\\qiutu.png",
+      "fullImage": "images\\characters\\survivors\\full\\qiutu.png"
+    },
+    {
+      "id": "sur:先知",
+      "name": "先知",
+      "image": "images\\characters\\survivors\\xianzhi.png",
+      "fullImage": "images\\characters\\survivors\\full\\xianzhi.png"
+    },
+    {
+      "id": "sur:野人",
+      "name": "野人",
+      "image": "images\\characters\\survivors\\yeren.png",
+      "fullImage": "images\\characters\\survivors\\full\\yeren.png"
+    },
+    {
+      "id": "sur:杂技演员",
+      "name": "杂技演员",
+      "image": "images\\characters\\survivors\\zajiyanyuan.png",
+      "fullImage": "images\\characters\\survivors\\full\\zajiyanyuan.png"
+    },
+    {
+      "id": "sur:慈善家",
+      "name": "慈善家",
+      "image": "images\\characters\\survivors\\cishanjia.png",
+      "fullImage": "images\\characters\\survivors\\full\\cishanjia.png"
+    },
+    {
+      "id": "sur:飞行家",
+      "name": "飞行家",
+      "image": "images\\characters\\survivors\\feixingjia.png",
+      "fullImage": "images\\characters\\survivors\\full\\feixingjia.png"
+    },
+    {
+      "id": "sur:击球手",
+      "name": "击球手",
+      "image": "images\\characters\\survivors\\jiqiushou.png",
+      "fullImage": "images\\characters\\survivors\\full\\jiqiushou.png"
+    },
+    {
+      "id": "sur:勘探员",
+      "name": "勘探员",
+      "image": "images\\characters\\survivors\\kantanyuan.png",
+      "fullImage": "images\\characters\\survivors\\full\\kantanyuan.png"
+    },
+    {
+      "id": "sur:律师",
+      "name": "律师",
+      "image": "images\\characters\\survivors\\lvshi.png",
+      "fullImage": "images\\characters\\survivors\\full\\lvshi.png"
+    },
+    {
+      "id": "sur:牛仔",
+      "name": "牛仔",
+      "image": "images\\characters\\survivors\\niuzai.png",
+      "fullImage": "images\\characters\\survivors\\full\\niuzai.png"
+    },
+    {
+      "id": "sur:入殓师",
+      "name": "入殓师",
+      "image": "images\\characters\\survivors\\rulianshi.png",
+      "fullImage": "images\\characters\\survivors\\full\\rulianshi.png"
+    },
+    {
+      "id": "sur:小女孩",
+      "name": "小女孩",
+      "image": "images\\characters\\survivors\\xiaonvhai.png",
+      "fullImage": "images\\characters\\survivors\\full\\xiaonvhai.png"
+    },
+    {
+      "id": "sur:医生",
+      "name": "医生",
+      "image": "images\\characters\\survivors\\yisheng.png",
+      "fullImage": "images\\characters\\survivors\\full\\yisheng.png"
+    },
+    {
+      "id": "sur:咒术师",
+      "name": "咒术师",
+      "image": "images\\characters\\survivors\\zhoushushi.png",
+      "fullImage": "images\\characters\\survivors\\full\\zhoushushi.png"
+    },
+    {
+      "id": "sur:大副",
+      "name": "大副",
+      "image": "images\\characters\\survivors\\dafu.png",
+      "fullImage": "images\\characters\\survivors\\full\\dafu.png"
+    },
+    {
+      "id": "sur:弓箭手",
+      "name": "弓箭手",
+      "image": "images\\characters\\survivors\\gongjianshou.png",
+      "fullImage": "images\\characters\\survivors\\full\\gongjianshou.png"
+    },
+    {
+      "id": "sur:机械师",
+      "name": "机械师",
+      "image": "images\\characters\\survivors\\jixieshi.png",
+      "fullImage": "images\\characters\\survivors\\full\\jixieshi.png"
+    },
+    {
+      "id": "sur:空军",
+      "name": "空军",
+      "image": "images\\characters\\survivors\\kongjun.png",
+      "fullImage": "images\\characters\\survivors\\full\\kongjun.png"
+    },
+    {
+      "id": "sur:盲女",
+      "name": "盲女",
+      "image": "images\\characters\\survivors\\mangnv.png",
+      "fullImage": "images\\characters\\survivors\\full\\mangnv.png"
+    },
+    {
+      "id": "sur:骑士",
+      "name": "骑士",
+      "image": "images\\characters\\survivors\\qishi.png",
+      "fullImage": "images\\characters\\survivors\\full\\qishi.png"
+    },
+    {
+      "id": "sur:守墓人",
+      "name": "守墓人",
+      "image": "images\\characters\\survivors\\shoumuren.png",
+      "fullImage": "images\\characters\\survivors\\full\\shoumuren.png"
+    },
+    {
+      "id": "sur:小说家",
+      "name": "小说家",
+      "image": "images\\characters\\survivors\\xiaoshuojia.png",
+      "fullImage": "images\\characters\\survivors\\full\\xiaoshuojia.png"
+    },
+    {
+      "id": "sur:佣兵",
+      "name": "佣兵",
+      "image": "images\\characters\\survivors\\yongbing.png",
+      "fullImage": "images\\characters\\survivors\\full\\yongbing.png"
+    },
+    {
+      "id": "sur:作曲家",
+      "name": "作曲家",
+      "image": "images\\characters\\survivors\\zuoqujia.png",
+      "fullImage": "images\\characters\\survivors\\full\\zuoqujia.png"
+    },
+    {
+      "id": "sur:调酒师",
+      "name": "调酒师",
+      "image": "images\\characters\\survivors\\tiaojiushi.png",
+      "fullImage": "images\\characters\\survivors\\full\\tiaojiushi.png"
+    },
+    {
+      "id": "sur:古董商",
+      "name": "古董商",
+      "image": "images\\characters\\survivors\\gudongshang.png",
+      "fullImage": "images\\characters\\survivors\\full\\gudongshang.png"
+    },
+    {
+      "id": "sur:祭司",
+      "name": "祭司",
+      "image": "images\\characters\\survivors\\jisi.png",
+      "fullImage": "images\\characters\\survivors\\full\\jisi.png"
+    },
+    {
+      "id": "sur:哭泣小丑",
+      "name": "哭泣小丑",
+      "image": "images\\characters\\survivors\\kuqi-xiaochou.png",
+      "fullImage": "images\\characters\\survivors\\full\\kuqi-xiaochou.png"
+    },
+    {
+      "id": "sur:冒险家",
+      "name": "冒险家",
+      "image": "images\\characters\\survivors\\maoxianjia.png",
+      "fullImage": "images\\characters\\survivors\\full\\maoxianjia.png"
+    },
+    {
+      "id": "sur:气象学家",
+      "name": "气象学家",
+      "image": "images\\characters\\survivors\\qixiangxuejia.png",
+      "fullImage": "images\\characters\\survivors\\full\\qixiangxuejia.png"
+    },
+    {
+      "id": "sur:玩具商",
+      "name": "玩具商",
+      "image": "images\\characters\\survivors\\wanjushang.png",
+      "fullImage": "images\\characters\\survivors\\full\\wanjushang.png"
+    },
+    {
+      "id": "sur:心理学家",
+      "name": "心理学家",
+      "image": "images\\characters\\survivors\\xinlixuejia.png",
+      "fullImage": "images\\characters\\survivors\\full\\xinlixuejia.png"
+    },
+    {
+      "id": "sur:邮差",
+      "name": "邮差",
+      "image": "images\\characters\\survivors\\youchai.png",
+      "fullImage": "images\\characters\\survivors\\full\\youchai.png"
+    },
+    {
+      "id": "sur:逃脱大师",
+      "name": "逃脱大师",
+      "image": "images\\characters\\survivors\\tuotuo-dashi.png",
+      "fullImage": "images\\characters\\survivors\\full\\tuotuo-dashi.png"
+    },
+    {
+      "id": "sur:幻灯师",
+      "name": "幻灯师",
+      "image": "images\\characters\\survivors\\huandengshi.png",
+      "fullImage": "images\\characters\\survivors\\full\\huandengshi.png"
+    },
+    {
+      "id": "sur:斗牛士",
+      "name": "斗牛士",
+      "image": "images\\characters\\survivors\\douniushi.png",
+      "fullImage": "images\\characters\\survivors\\full\\douniushi.png"
+    },
+    {
+      "id": "sur:神童",
+      "name": "神童",
+      "image": "images\\characters\\survivors\\shentong.png",
+      "fullImage": "images\\characters\\survivors\\full\\shentong.png"
+    },
+    {
+      "id": "sur:默剧艺人",
+      "name": "默剧艺人",
+      "image": "images\\characters\\survivors\\moju-yiren.png",
+      "fullImage": "images\\characters\\survivors\\full\\moju-yiren.png"
+    }
+  ],
+  "hunters": [
+    {
+      "id": "hun:26号守卫",
+      "name": "26号守卫",
+      "image": "images\\characters\\hunters\\26haoshouwei.png",
+      "fullImage": "images\\characters\\hunters\\full\\26haoshouwei.png"
+    },
+    {
+      "id": "hun:爱哭鬼",
+      "name": "爱哭鬼",
+      "image": "images\\characters\\hunters\\aikugui.png",
+      "fullImage": "images\\characters\\hunters\\full\\aikugui.png"
+    },
+    {
+      "id": "hun:跛脚羊",
+      "name": "跛脚羊",
+      "image": "images\\characters\\hunters\\bojiaoyang.png",
+      "fullImage": "images\\characters\\hunters\\full\\bojiaoyang.png"
+    },
+    {
+      "id": "hun:雕刻家",
+      "name": "雕刻家",
+      "image": "images\\characters\\hunters\\diaokejia.png",
+      "fullImage": "images\\characters\\hunters\\full\\diaokejia.png"
+    },
+    {
+      "id": "hun:疯眼",
+      "name": "疯眼",
+      "image": "images\\characters\\hunters\\fengyan.png",
+      "fullImage": "images\\characters\\hunters\\full\\fengyan.png"
+    },
+    {
+      "id": "hun:红蝶",
+      "name": "红蝶",
+      "image": "images\\characters\\hunters\\hongdie.png",
+      "fullImage": "images\\characters\\hunters\\full\\hongdie.png"
+    },
+    {
+      "id": "hun:黄衣之主",
+      "name": "黄衣之主",
+      "image": "images\\characters\\hunters\\huangyizhizhu.png",
+      "fullImage": "images\\characters\\hunters\\full\\huangyizhizhu.png"
+    },
+    {
+      "id": "hun:杰克",
+      "name": "杰克",
+      "image": "images\\characters\\hunters\\jieke.png",
+      "fullImage": "images\\characters\\hunters\\full\\jieke.png"
+    },
+    {
+      "id": "hun:鹿头",
+      "name": "鹿头",
+      "image": "images\\characters\\hunters\\lutou.png",
+      "fullImage": "images\\characters\\hunters\\full\\lutou.png"
+    },
+    {
+      "id": "hun:孽蜥",
+      "name": "孽蜥",
+      "image": "images\\characters\\hunters\\niexi.png",
+      "fullImage": "images\\characters\\hunters\\full\\niexi.png"
+    },
+    {
+      "id": "hun:摄影师",
+      "name": "摄影师",
+      "image": "images\\characters\\hunters\\sheyingshi.png",
+      "fullImage": "images\\characters\\hunters\\full\\sheyingshi.png"
+    },
+    {
+      "id": "hun:使徒",
+      "name": "使徒",
+      "image": "images\\characters\\hunters\\shitu.png",
+      "fullImage": "images\\characters\\hunters\\full\\shitu.png"
+    },
+    {
+      "id": "hun:宿伞之魂",
+      "name": "宿伞之魂",
+      "image": "images\\characters\\hunters\\susanzhihun.png",
+      "fullImage": "images\\characters\\hunters\\full\\susanzhihun.png"
+    },
+    {
+      "id": "hun:小提琴家",
+      "name": "小提琴家",
+      "image": "images\\characters\\hunters\\xiaotiqinjia.png",
+      "fullImage": "images\\characters\\hunters\\full\\xiaotiqinjia.png"
+    },
+    {
+      "id": "hun:隐士",
+      "name": "隐士",
+      "image": "images\\characters\\hunters\\yinshi.png",
+      "fullImage": "images\\characters\\hunters\\full\\yinshi.png"
+    },
+    {
+      "id": "hun:渔女",
+      "name": "渔女",
+      "image": "images\\characters\\hunters\\yunv.png",
+      "fullImage": "images\\characters\\hunters\\full\\yunv.png"
+    },
+    {
+      "id": "hun:博士",
+      "name": "博士",
+      "image": "images\\characters\\hunters\\boshi.png",
+      "fullImage": "images\\characters\\hunters\\full\\boshi.png"
+    },
+    {
+      "id": "hun:厂长",
+      "name": "厂长",
+      "image": "images\\characters\\hunters\\changzhang.png",
+      "fullImage": "images\\characters\\hunters\\full\\changzhang.png"
+    },
+    {
+      "id": "hun:噩梦",
+      "name": "噩梦",
+      "image": "images\\characters\\hunters\\emeng.png",
+      "fullImage": "images\\characters\\hunters\\full\\emeng.png"
+    },
+    {
+      "id": "hun:歌剧演员",
+      "name": "歌剧演员",
+      "image": "images\\characters\\hunters\\gejuyanyuan.png",
+      "fullImage": "images\\characters\\hunters\\full\\gejuyanyuan.png"
+    },
+    {
+      "id": "hun:红夫人",
+      "name": "红夫人",
+      "image": "images\\characters\\hunters\\hongfuren.png",
+      "fullImage": "images\\characters\\hunters\\full\\hongfuren.png"
+    },
+    {
+      "id": "hun:记录员",
+      "name": "记录员",
+      "image": "images\\characters\\hunters\\jiluyuan.png",
+      "fullImage": "images\\characters\\hunters\\full\\jiluyuan.png"
+    },
+    {
+      "id": "hun:蜡像师",
+      "name": "蜡像师",
+      "image": "images\\characters\\hunters\\laxiangshi.png",
+      "fullImage": "images\\characters\\hunters\\full\\laxiangshi.png"
+    },
+    {
+      "id": "hun:梦之女巫",
+      "name": "梦之女巫",
+      "image": "images\\characters\\hunters\\mengzhinvwu.png",
+      "fullImage": "images\\characters\\hunters\\full\\mengzhinvwu.png"
+    },
+    {
+      "id": "hun:破轮",
+      "name": "破轮",
+      "image": "images\\characters\\hunters\\polun.png",
+      "fullImage": "images\\characters\\hunters\\full\\polun.png"
+    },
+    {
+      "id": "hun:时空之影",
+      "name": "时空之影",
+      "image": "images\\characters\\hunters\\shikongzhiying.png",
+      "fullImage": "images\\characters\\hunters\\full\\shikongzhiying.png"
+    },
+    {
+      "id": "hun:守夜人",
+      "name": "守夜人",
+      "image": "images\\characters\\hunters\\shouyeren.png",
+      "fullImage": "images\\characters\\hunters\\full\\shouyeren.png"
+    },
+    {
+      "id": "hun:小丑",
+      "name": "小丑",
+      "image": "images\\characters\\hunters\\xiaochou.png",
+      "fullImage": "images\\characters\\hunters\\full\\xiaochou.png"
+    },
+    {
+      "id": "hun:喧嚣",
+      "name": "喧嚣",
+      "image": "images\\characters\\hunters\\xuanxiao.png",
+      "fullImage": "images\\characters\\hunters\\full\\xuanxiao.png"
+    },
+    {
+      "id": "hun:愚人金",
+      "name": "愚人金",
+      "image": "images\\characters\\hunters\\yurejin.png",
+      "fullImage": "images\\characters\\hunters\\full\\yurejin.png"
+    },
+    {
+      "id": "hun:蜘蛛",
+      "name": "蜘蛛",
+      "image": "images\\characters\\hunters\\zhizhu.png",
+      "fullImage": "images\\characters\\hunters\\full\\zhizhu.png"
+    },
+    {
+      "id": "hun:杂货商",
+      "name": "杂货商",
+      "image": "images\\characters\\hunters\\zahuoshang.png",
+      "fullImage": "images\\characters\\hunters\\full\\zahuoshang.png"
+    },
+    {
+      "id": "hun:台球手",
+      "name": "台球手",
+      "image": "images\\characters\\hunters\\taiqiushou.png",
+      "fullImage": "images\\characters\\hunters\\full\\taiqiushou.png"
+    },
+    {
+      "id": "hun:女王蜂",
+      "name": "女王蜂",
+      "image": "images\\characters\\hunters\\nvwangfeng.png",
+      "fullImage": "images\\characters\\hunters\\full\\nvwangfeng.png"
+    },
+    {
+      "id": "hun:心兽",
+      "name": "心兽",
+      "image": "images\\characters\\hunters\\xinshou.png",
+      "fullImage": "images\\characters\\hunters\\full\\xinshou.png"
+    },
+    {
+      "id": "hun:牙医",
+      "name": "牙医",
+      "image": "images\\characters\\hunters\\yayi.png",
+      "fullImage": "images\\characters\\hunters\\full\\yayi.png"
+    }
+  ],
+  "maps": [
+    {
+      "id": "map:ArmsFactory",
+      "name": "军工厂",
+      "image": "images\\maps\\armsfactory.png"
+    },
+    {
+      "id": "map:TheRedChurch",
+      "name": "红教堂",
+      "image": "images\\maps\\theredchurch.png"
+    },
+    {
+      "id": "map:SacredHeartHospital",
+      "name": "圣心医院",
+      "image": "images\\maps\\sacredhearthospital.png"
+    },
+    {
+      "id": "map:LeosMemory",
+      "name": "里奥的回忆",
+      "image": "images\\maps\\leosmemory.png"
+    },
+    {
+      "id": "map:MoonlitRiverPark",
+      "name": "月亮河公园",
+      "image": "images\\maps\\moonlitriverpark.png"
+    },
+    {
+      "id": "map:LakesideVillage",
+      "name": "湖景村",
+      "image": "images\\maps\\lakesidevillage.png"
+    },
+    {
+      "id": "map:EversleepingTown",
+      "name": "永眠镇",
+      "image": "images\\maps\\eversleepingtown.png"
+    },
+    {
+      "id": "map:ChinaTown",
+      "name": "唐人街",
+      "image": "images\\maps\\chinatown.png"
+    },
+    {
+      "id": "map:Darkwoods",
+      "name": "不归林",
+      "image": "images\\maps\\darkwoods.png"
+    }
+  ]
+}

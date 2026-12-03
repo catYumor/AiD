@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AiD · 立绘裁切编辑器</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="drawer" id="drawer">
+      <div class="drawer-head">
+        <div class="brand">
+          <span class="brand-mark">A</span>
+          <div>
+            <div class="brand-title">立绘裁切</div>
+            <div class="brand-sub" id="dataDirLabel">读取数据目录…</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="collapseBtn" title="收起抽屉">‹</button>
+      </div>
+      <div class="drawer-body" id="drawerBody">
+        <div class="camp-tabs" id="campTabs"></div>
+        <label class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="搜索角色…" autocomplete="off">
+        </label>
+        <div class="char-list" id="charList"></div>
+        <div class="drawer-foot">
+          <span id="charCount">—</span>
+          <span class="dot"></span>
+          <span>一次编辑一个立绘</span>
+        </div>
+      </div>
+    </aside>
+    <button class="expand-btn" id="expandBtn" title="展开抽屉">›</button>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="titles">
+          <h1 id="charTitle">选择左侧角色</h1>
+          <p id="charMeta">从左侧抽屉选择一个角色开始调整裁切</p>
+        </div>
+        <div class="actions">
+          <span class="save-state" id="saveState">调整后自动保存</span>
+          <button class="btn ghost" id="undoBtn" title="撤销上一步（Ctrl+Z）" disabled>撤销</button>
+          <button class="btn ghost" id="resetBtn">恢复默认</button>
+          <button class="btn primary" id="saveBtn">立即保存</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="editor-col">
+          <div class="panel editor-panel">
+            <div class="panel-title">
+              <span>裁切区域</span>
+              <span class="hint">拖拽框体移动；拖拽 8 个手柄缩放</span>
+            </div>
+            <div class="canvas-wrap" id="canvasWrap">
+              <canvas id="sourceCanvas"></canvas>
+              <div class="crop-box" id="cropBox">
+                <span class="handle nw" data-handle="nw"></span>
+                <span class="handle n" data-handle="n"></span>
+                <span class="handle ne" data-handle="ne"></span>
+                <span class="handle e" data-handle="e"></span>
+                <span class="handle se" data-handle="se"></span>
+                <span class="handle s" data-handle="s"></span>
+                <span class="handle sw" data-handle="sw"></span>
+                <span class="handle w" data-handle="w"></span>
+                <span class="crop-label" id="cropLabel">0 × 0</span>
+              </div>
+            </div>
+            <div class="number-row">
+              <label>X <input id="cropX" type="number" min="0" step="1"></label>
+              <label>Y <input id="cropY" type="number" min="0" step="1"></label>
+              <label>W <input id="cropW" type="number" min="1" step="1"></label>
+              <label>H <input id="cropH" type="number" min="1" step="1"></label>
+              <label class="expand-label" title="只影响转场页：在 BP 主面板裁切基础上左右各扩多少源图像素">转场左右扩边
+                <input id="cutExpand" type="number" min="0" max="999" step="1" value="0"> px
+              </label>
+              <span class="px-hint">源图像素</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="preview-col">
+          <div class="panel preview-panel">
+            <div class="panel-title">
+              <span>页面预览</span>
+              <span class="hint" id="previewHint">只显示当前阵营出现立绘的位置</span>
+            </div>
+            <div id="previews" class="previews"></div>
+            <div class="preview-note">
+              预览是实际控件示意：蓝虚线框 = 当前立绘的显示区域。调整后自动保存，AiD 的 BP 主面板 / 转场页 / 赛后数据都会读取这份裁切。
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="statusbar">
+        <span id="statusText">等待选择角色</span>
+        <span class="status-right" id="cropFileLabel"></span>
+      </footer>
+    </main>
+  </div>
+  <div class="modal" id="previewModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="modalTitle">页面预览</strong>
+        <button class="icon-btn" id="modalClose" title="关闭">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-note">蓝虚线 = 当前立绘实际显示区域。这是控件示意图，不是最终合成帧。</div>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

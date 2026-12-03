@@ -1,0 +1,228 @@
+﻿<Window x:Class="EsportsDirector.UI.OverlayEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="控件编辑 · AiD"
+        Width="1180"
+        Height="760"
+        MinWidth="960"
+        MinHeight="620"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Background="{StaticResource EdWindowBg}"
+        Foreground="{StaticResource EdText}"
+        FontFamily="Microsoft YaHei UI, Segoe UI"
+        FontSize="{StaticResource EdFontBody}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+  <!-- overlay 独立编辑器（1.0.33）：不再占用主窗口的推流预览。
+       顶部只有标题 + 保存 + 右上角无边框 X（拖动 / 28×28 见 OverlayEditorWindow.xaml.cs）。
+       左侧是**内联**图层面板（不是 Popup / 浮层），右侧是 16:9 的示例预览：
+       只画黑底 + overlay 图层，**不显示真实视频 / 摄像头内容**。 -->
+  <Grid Background="{StaticResource EdWindowBg}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="36" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <Grid x:Name="ChromeHost" Grid.Row="0" Background="Transparent">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+
+      <TextBlock Grid.Column="0" Text="控件编辑" Style="{StaticResource EdDisplayText}"
+                 Margin="12,0,0,0" VerticalAlignment="Center" />
+
+      <Button x:Name="ExportBundleButton" Grid.Column="1" Content="导出包"
+              Height="24" Padding="10,2" Margin="0,0,6,0"
+              Style="{StaticResource EdToolButton}" Focusable="False"
+              Click="OnExportBundleClick" />
+
+      <Button x:Name="ImportBundleButton" Grid.Column="2" Content="导入包"
+              Height="24" Padding="10,2" Margin="0,0,8,0"
+              Style="{StaticResource EdToolButton}" Focusable="False"
+              Click="OnImportBundleClick" />
+
+      <Button x:Name="UndoButton" Grid.Column="3" Content="↶ 撤回"
+              Height="24" Padding="10,2" Margin="0,0,6,0"
+              Style="{StaticResource EdToolButton}" Focusable="False"
+              ToolTipService.ShowOnDisabled="True"
+              Click="OnUndoClick" />
+
+      <Button x:Name="RedoButton" Grid.Column="4" Content="↷ 重做"
+              Height="24" Padding="10,2" Margin="0,0,8,0"
+              Style="{StaticResource EdToolButton}" Focusable="False"
+              ToolTipService.ShowOnDisabled="True"
+              Click="OnRedoClick" />
+
+      <Button x:Name="SaveButton" Grid.Column="5" Content="保存"
+              Height="24" Padding="10,2" Margin="0,0,8,0"
+              Style="{StaticResource EdToolButton}" Focusable="False"
+              Click="OnSaveClick" />
+
+      <Button x:Name="ChromeCloseButton" Grid.Column="6" Content="✕"
+              Style="{StaticResource EdWindowCloseButton}"
+              HorizontalAlignment="Right" VerticalAlignment="Center"
+              Margin="0,0,8,0" Click="OnCloseClick" />
+    </Grid>
+
+    <Grid Grid.Row="1" Margin="12,0,12,10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="430" />
+        <ColumnDefinition Width="12" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <!-- ==================== 左：控件列表（内联面板） ==================== -->
+      <Border x:Name="LeftPanelCard" Grid.Column="0" Style="{StaticResource EdCard}" Padding="8">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+
+          <Grid Grid.Row="0" Margin="2,2,2,6">
+            <TextBlock x:Name="LayerCountText" Text="图层" Style="{StaticResource EdTextBase}"
+                       FontWeight="SemiBold" VerticalAlignment="Center" IsHitTestVisible="False" />
+            <TextBlock x:Name="LayerHintText" Text="点击行选中 · 右侧拖动 / 缩放"
+                       Style="{StaticResource EdDimText}" HorizontalAlignment="Right"
+                       VerticalAlignment="Center" IsHitTestVisible="False" />
+          </Grid>
+
+          <ScrollViewer x:Name="LayerScroll" Grid.Row="1"
+                        Style="{StaticResource EdPreMatchScrollViewer}"
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled"
+                        PanningMode="VerticalOnly">
+            <StackPanel x:Name="LayersPanel" />
+          </ScrollViewer>
+
+          <!-- 1.0.43：选中 BpPanel 时出现的「BpPanel 元素」列表（31 个元素；可折叠 + 独立滚动）。1.0.75 新增求生ID底条 / 监管ID底条。
+               每行 = 中文名 + 显隐 + X/Y/W/H + 字号（文字类）；右侧预览可直接点选 / 拖动 / 缩放子元素。 -->
+          <Border x:Name="BpElementCard" Grid.Row="2" Margin="2,6,2,0" Padding="4"
+                  Background="{StaticResource EdPanelBg}" BorderBrush="{StaticResource EdBorderSoft}"
+                  BorderThickness="0,1,0,0" Visibility="Collapsed">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+
+              <Grid Grid.Row="0" Margin="0,0,0,4">
+                <TextBlock x:Name="BpElementHeader" Text="BpPanel 元素（29）"
+                           Style="{StaticResource EdTextBase}" FontWeight="SemiBold"
+                           VerticalAlignment="Center" IsHitTestVisible="False" />
+                <Button x:Name="BpElementCollapseButton" Content="收起" Height="20" Padding="6,0"
+                        HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Style="{StaticResource EdBoButton}" Focusable="False"
+                        Click="OnBpElementsCollapseClick" />
+              </Grid>
+
+              <ScrollViewer x:Name="BpElementScroll" Grid.Row="1" MaxHeight="250"
+                            VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                            PanningMode="VerticalOnly">
+                <StackPanel x:Name="BpElementsPanel" />
+              </ScrollViewer>
+            </Grid>
+          </Border>
+
+          <!-- 1.0.69 P2：选中 MapPanel 时出现的「地图 BP 元素」列表（11 个元素：9 张卡 + 2 竖排标签）。
+               每行 = 中文名 + 显隐 + X/Y/W/H + 字号 + 背景（颜色 / 图片 / 拉伸）；右侧预览可直接点选 / 拖动 / 缩放。 -->
+          <Border x:Name="MapElementCard" Grid.Row="3" Margin="2,6,2,0" Padding="4"
+                  Background="{StaticResource EdPanelBg}" BorderBrush="{StaticResource EdBorderSoft}"
+                  BorderThickness="0,1,0,0" Visibility="Collapsed">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+
+              <Grid Grid.Row="0" Margin="0,0,0,4">
+                <TextBlock x:Name="MapElementHeader" Text="地图 BP 元素（10）"
+                           Style="{StaticResource EdTextBase}" FontWeight="SemiBold"
+                           VerticalAlignment="Center" IsHitTestVisible="False" />
+                <Button x:Name="MapElementCollapseButton" Content="收起" Height="20" Padding="6,0"
+                        HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Style="{StaticResource EdBoButton}" Focusable="False"
+                        Click="OnMapElementsCollapseClick" />
+              </Grid>
+
+              <ScrollViewer x:Name="MapElementScroll" Grid.Row="1" MaxHeight="250"
+                            VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                            PanningMode="VerticalOnly">
+                <StackPanel x:Name="MapElementsPanel" />
+              </ScrollViewer>
+            </Grid>
+          </Border>
+
+          <StackPanel Grid.Row="4" Orientation="Vertical" Margin="2,6,2,2">
+            <Button x:Name="AddImageLayerButton" Content="+ 添加图片层" Height="26"
+                    HorizontalAlignment="Left" Padding="10,2"
+                    Style="{StaticResource EdToolButton}" Focusable="False"
+                    Click="OnAddImageLayerClick" />
+            <TextBlock x:Name="SelectionText" Text="未选中图层" Style="{StaticResource EdCaptionText}"
+                       Margin="2,4,2,0" TextTrimming="CharacterEllipsis" IsHitTestVisible="False" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- ==================== 右：推流预览（黑底示例） ==================== -->
+      <Grid x:Name="PreviewHost" Grid.Column="2">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,4">
+          <TextBlock Text="推流预览" Style="{StaticResource EdHeaderText}" VerticalAlignment="Center" />
+          <TextBlock Text="示例 · 1920×1080 · 黑底（不显示真实视频 / 摄像头）"
+                     Style="{StaticResource EdDimText}" HorizontalAlignment="Right"
+                     VerticalAlignment="Center" IsHitTestVisible="False" />
+        </Grid>
+
+        <!-- 预览的画面底是**纯黑**（用户要求以黑色作示例）；选择框 / 手柄画在覆盖层 Canvas 上，
+             只属于编辑器，不进入 OutputHub 的合成路径。 -->
+        <Border x:Name="PreviewPane" Grid.Row="1" Style="{StaticResource EdCard}"
+                Background="Black" CornerRadius="0"
+                HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Grid>
+            <Viewbox x:Name="PreviewViewbox" Stretch="Uniform" Margin="4">
+              <Canvas x:Name="PreviewCanvas" Width="1920" Height="1080" Background="Black" ClipToBounds="True"
+                      Focusable="True"
+                      MouseLeftButtonDown="OnPreviewMouseLeftButtonDown"
+                      MouseMove="OnPreviewMouseMove"
+                      MouseLeftButtonUp="OnPreviewMouseLeftButtonUp"
+                      LostMouseCapture="OnPreviewLostMouseCapture"
+                      KeyDown="OnPreviewKeyDown">
+                <!-- 黑底 + overlay 的合成结果（WriteableBitmap） -->
+                <Image x:Name="PreviewImage" Width="1920" Height="1080" Stretch="Fill"
+                       IsHitTestVisible="False" />
+                <!-- 每个可见图层一个选择框 + 8 个手柄（纯覆盖层，不参与命中测试） -->
+                <Canvas x:Name="SelectionCanvas" Width="1920" Height="1080" IsHitTestVisible="False" />
+              </Canvas>
+            </Viewbox>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <Border Grid.Row="2" Background="{StaticResource EdPanelBg}" BorderThickness="0,1,0,0"
+            BorderBrush="{StaticResource EdBorder}" Padding="12,6">
+      <TextBlock x:Name="EditorStatusText" Style="{StaticResource EdDimText}"
+                 TextTrimming="CharacterEllipsis"
+                 Text="拖动图层移动 · 拖 8 个手柄缩放 · Shift 锁比例 · Alt 关吸附 · 方向键 1px / Shift+方向 10px · 选中 BpPanel / MapPanel 时可点选子元素（Ctrl+拖动 = 整层）；元素行可加颜色 / 图片背景并选拉伸方式" />
+    </Border>
+  </Grid>
+</Window>
