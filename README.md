@@ -1,231 +1,205 @@
-# AiD
+<div align="center">
+  <img src="./assets/aid-icon.png" width="96" height="96" alt="AiD" />
+  <h1>AiD</h1>
+  <p>面向《第五人格》赛事的 Windows 导播台：窗口画面、分路音频、BP / 比分 / 地图叠层、摸金流程，以及 MP4 录制。</p>
 
-按 OBS 的结构重写的导播程序。本轮完成：窗口画面捕捉 + 多路音频输入捕捉，
-每路音频（**包括窗口自己的声音**）都有独立音量、静音和电平表，混音结果可送到指定输出设备监听；
-并且**可以带着走**——单文件自包含发布、换机器免装 .NET、出问题一键导出诊断包。
+  <p>
+    <strong>简体中文</strong>
+  </p>
 
-> ### 文档说明
->
-> 开发文档、设计文档、接手说明和实测证据只保留在本地开发目录，**不随本仓库发布**。
-> 当前公开仓库只包含：源码、示例工程、运行素材、LICENSE 与第三方声明。
->
-> 绑定示例工程：[`examples/AiD-示例项目/`](examples/AiD-示例项目/)
+  <p>
+    <a href="https://github.com/catYumor/AiD/releases">
+      <img src="https://img.shields.io/github/v/release/catYumor/AiD?style=flat-square&label=Release" alt="Release" />
+    </a>
+    <img src="https://img.shields.io/badge/Platform-Windows%2010%202004%2B-4a5568?style=flat-square" alt="Platform" />
+    <img src="https://img.shields.io/badge/.NET-10-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET" />
+    <img src="https://img.shields.io/badge/WPF-Windows-0078D4?style=flat-square" alt="WPF" />
+    <img src="https://img.shields.io/badge/C%23-.NET-239120?style=flat-square&logo=c-sharp&logoColor=white" alt="C#" />
+    <a href="./LICENSE">
+      <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License" />
+    </a>
+  </p>
 
----
+  <p>
+    <a href="#它做什么">它做什么</a> ·
+    <a href="#快速开始">快速开始</a> ·
+    <a href="#功能">功能</a> ·
+    <a href="#典型流程">典型流程</a> ·
+    <a href="#技术栈">技术栈</a> ·
+    <a href="#本地开发">本地开发</a> ·
+    <a href="#仓库结构">仓库结构</a>
+  </p>
+</div>
 
-## 一、跑起来
+AiD 是一个按 OBS 的“源 / 场景 / 输出”思路重写的 Windows 桌面导播程序，但把赛事需要的东西直接做进了控制台：两路队伍信息、选手与监管者名单、BP 禁用与选择、地图与比分、当前上场选手、摸金模式赛后面板，以及可以独立调音量的多路音频。
 
-### 本机日常（编译快，适合反复改）
+它不要求用户自己编译或运行脚本。安装版从 [GitHub Releases](https://github.com/catYumor/AiD/releases) 下载后双击即可使用，数据保存在 `%APPDATA%\AiD`。
 
-```powershell
-powershell -ExecutionPolicy Bypass -File D:\workspace\esports-director\tools\run-from-clean-path.ps1
-```
+## 它做什么
 
-### 发给别人 / 换机器（**自包含单文件，目标机不需要装任何东西**）
+- **采集**：添加窗口画面（优先 Windows.Graphics.Capture，失败自动回退 BitBlt / PrintWindow），添加麦克风、系统输出、指定应用进程的音频，并在预览里实时确认。
+- **导播**：在控制台里切换 BP、地图、比分、开场、当前选手和赛后面板等叠层，支持图层显示、位置、缩放和背景替换。
+- **输出**：把合成后的画面与混音送入 MP4 录制链路；H.264 + AAC 使用 Windows Media Foundation 编码，不需要额外安装 ffmpeg。
 
-```powershell
-powershell -ExecutionPolicy Bypass -File D:\workspace\esports-director\tools\publish.ps1
-# 产物：%USERPROFILE%\AiD\AiD.exe —— 一个约 76 MB 的文件，目录里只有它
-```
+适合赛事导播、OB、解说台和需要快速搭建比赛画面的制作人员。
 
-两个脚本都会把产物放到**不带完整性标签的目录**并检查标签（原因见 §五）。可选参数：
-`-Destination <目录>`、`-NoLaunch`、`-Mode FrameworkDependent|SelfContained`。
+## 快速开始
 
-### 立绘裁切编辑器（本地网页）
+从 [GitHub Releases](https://github.com/catYumor/AiD/releases) 下载：
 
 ```text
-tools\portrait-editor\start-portrait-editor.cmd
+AiD-5.0.0-Setup.exe
 ```
 
-左侧抽屉按求生者 / 监管者选角色，中间拖拽裁切框，右侧实时预览 BP 主面板 / 转场页 / 赛后数据；保存写入数据目录的 `portrait-crops.json`，AiD 重启后按手动裁切绘制。便携包用 `server.ps1 -DataDir <数据目录>` 启动。
+支持 Windows 10 2004（build 19041）或更高版本，x64。
 
-命令行参数（自检/取证用，不需要界面）：
+### 安装
+
+双击安装包后选择：
+
+- **仅为我安装**：安装到当前用户目录，不需要管理员权限
+- **为所有用户安装**：安装到 `C:\Program Files\AiD`，需要管理员权限
+
+安装器会把临时文件放在安装包旁边的 `AiD-SetupCache`，安装完成后可以删除。
+
+> 当前安装包没有商业代码签名，Windows SmartScreen 可能提示“未知发布者”；确认来源后选择“仍要运行”。
+
+### 第一次启动
+
+- 用户数据目录：`%APPDATA%\AiD`
+- 示例工程安装在程序目录下的 `示例项目`
+- 已有 `%APPDATA%\AiD` 不会被安装器覆盖
+- 首次启动会创建默认工程和资源目录
+
+### 使用顺序
+
+1. 在控制台里填写两支队伍、选手和监管者信息。
+2. 添加窗口画面源和音频源，确认预览与电平表。
+3. 根据比赛阶段切换 BP、地图、比分等叠层。
+4. 需要留档时打开 MP4 录制。
+5. 通过「保存工程 / 读取工程」保留赛事配置。
+
+## 功能
+
+### 画面采集
+
+- 窗口枚举：只列出可捕获、有标题、未被 DWM 隐藏的窗口。
+- 主捕获后端：Windows.Graphics.Capture，支持独占全屏、硬件加速画面和部分被遮挡窗口。
+- 自动回退：WGC 不可用时改用 BitBlt / PrintWindow，不把 HRESULT 直接扔给用户。
+- 1920×1080 画布预览，场景项保留自己的位置和缩放。
+
+### 分路音频
+
+- 支持音频输入设备、音频输出回环、指定进程音频捕获。
+- 每一路都有独立推子、静音、post-fader 电平表。
+- 内部固定 48 kHz / 立体声 / 32-bit float 混音，再送到监听输出。
+- 监听输出可以单独开关，默认不启用，避免“输出回环再监听同一设备”形成啸叫。
+- 支持独立预览音频，控制台切歌/试听不影响正式输出链路。
+
+### 赛事叠层
+
+- 队伍信息：队名、主题色、求生者与监管者名单。
+- BP：全局禁用、当前局禁用、求生者/监管者选择、地图选择，支持搜索和下拉选择。
+- 比分：大局比分、小局比分、BO 系列状态。
+- 面板：当前上场选手、开场/暂停、赛后数据、地图 BP 总览。
+- 摸金模式：当前选手指卡、平台图标、赛后得分面板。
+- 图层编辑：显示/隐藏、位置、尺寸、背景图替换，全部在界面里完成。
+
+### MP4 录制
+
+- H.264 + AAC，使用 Windows Media Foundation 编码，不依赖 ffmpeg。
+- 录制文件存放在程序目录的 `record\`，文件名带时间戳。
+
+### 工程与可迁移性
+
+- 工程保存为 `%APPDATA%\AiD\project.json`，关闭窗口时自动保存。
+- 支持导入 / 导出 Excel 模板，批量填写队伍和选手信息。
+- 示例工程随安装包提供，可直接打开学习或作为模板。
+- 单实例运行：重复启动不会打开第二份窗口，而是把已有窗口恢复到前台。
+- 工具栏提供「导出诊断包」，包含系统能力、音频设备、窗口列表和工程快照，方便换机排查。
+
+### 当前范围
+
+- 已包含：窗口/音频采集、赛事 BP 与叠层、工程存取、MP4 录制。
+- 尚未包含：RTMP(S)、SRT、WHIP 等网络推流；录制文件可以后续再交给直播软件或编码工具。
+
+## 典型流程
+
+```mermaid
+flowchart LR
+  A["准备赛事信息<br/>队伍 / 选手 / 监管者"] --> B["添加画面与音频源<br/>窗口捕捉 + 分路音频"]
+  B --> C["选择比赛流程<br/>BP / 地图 / 普通对局"]
+  C --> D["上屏<br/>阵容 / 比分 / 地图 / 赛后面板"]
+  D --> E["MP4 录制<br/>留档"]
+  E --> F["保存工程<br/>导出诊断包"]
+```
+
+## 技术栈
+
+| 模块 | 技术 |
+| --- | --- |
+| 桌面应用 | .NET 10、WPF、C# |
+| 画面捕获 | Windows.Graphics.Capture、D3D11、BitBlt / PrintWindow 回退 |
+| 音频 | NAudio / WASAPI、进程回环、48 kHz 立体声混音 |
+| 合成与编码 | Vortice.Direct3D11 / DXGI、Media Foundation（H.264 / AAC） |
+| 数据与模板 | JSON 工程文件、ClosedXML（Excel 导入导出） |
+| 发布 | win-x64 自包含、单文件发布 |
+
+## 本地开发
+
+面向想修改源码的开发者；普通用户不需要看这一节。
+
+### 环境
+
+- Windows 10 2004 或更高
+- .NET SDK 10
+- Visual Studio 2022/2026 或命令行 `dotnet`
+
+### 构建
 
 ```powershell
-$exe = "$env:USERPROFILE\AiD\AiD.exe"
-
-& $exe --selftest all --window Harness --seconds 2   # 全量自检，日志写到 exe 同目录 artifacts\selftest.log
-& $exe --selftest capture --window obs64            # 只测窗口捕捉，并导出证据 PNG
-& $exe --selftest gain                              # 只测"每路音量是否真的独立"
-& $exe --selftest appaudio --pid 1234               # 只测进程回环（窗口声音）
-& $exe --selftest bundle --zip out.zip              # 导出诊断包
-& $exe --selftest migrate --target D:\Apps\AiD       # 生成"迁移到干净目录"的引导脚本
-& $exe --selftest permission                        # 诊断捕捉权限与进程完整性
-& $exe --screenshot out.png --delay 3000            # 渲染一张界面截图
-& $exe --tone 10 --freq 440 --gain 0.25             # 只放 10 秒测试音（给回环测试当靶子）
+dotnet build AiD.csproj -c Release
 ```
 
----
+### 发布单文件
 
-## 二、迁移到另一台机器
+```powershell
+dotnet publish AiD.csproj `
+  -c Release `
+  -r win-x64 `
+  --self-contained true `
+  -p:PublishSingleFile=true `
+  -p:IncludeNativeLibrariesForSelfExtract=true `
+  -p:EnableCompressionInSingleFile=true `
+  -p:PublishTrimmed=false `
+  -p:DebugType=none `
+  -o publish
+```
 
-| 步骤 | 做法 |
-|---|---|
-| 1. 带过去 | 拷 `%USERPROFILE%\AiD\AiD.exe` **一个文件**即可（自包含：.NET 运行时和全部依赖都打在里面）。目录里的 `artifacts\` 是日志/截图，不必带。 |
-| 2. 目标机要求 | **Windows 10 2004（build 19041）或更高**。本项目目标框架定在 19041 就是为了让 Windows 10 也能跑。<br>其中「应用音频（按进程抓声音）」**官方要求 build 20348+**（Windows 11 21H2 / Server 2022）；**Win10 2004+ 为实验性支持**（需更新到最新累积补丁，激活失败时源状态会写明原因；仍失败可用「音频输出回环」或 VB-CABLE 虚拟声卡兜底）。 |
-| 3. 首次启动 | 免安装、不写注册表。工程文件存在 `%APPDATA%\AiD\project.json`（跟着账号走）。 |
-| 4. 设备对不上 | 目标机的音频端点 ID 与本机不同；工程里找不到的设备会**回退到默认设备**并在源状态里显示。窗口类源则按「标题/类名/进程名」重新匹配。 |
-| 5. 出问题 | 点工具栏 **导出诊断包**（或 `--selftest bundle`），把 zip 拿回来对比。 |
+发布产物在 `publish\AiD.exe`。安装包不随源码提供，统一从 Releases 获取。
 
-诊断包里是**事实**而不是结论，便于两台机器直接对比：
-`说明.txt`（怎么用）、`manifest.txt`（版本/运行形态/架构）、`environment.txt`（系统能力、进程完整性、捕捉后端与回退原因、显示器）、
-`audio-devices.txt`（端点清单与默认混音格式）、`windows.txt`（可捕捉窗口 + 每个窗口的捕捉标记）、
-`sources.txt`（当前源及其音量/静音/状态）、`project.json`、`selftest.log`、`crash.log`。
+## 仓库结构
 
----
+| 路径 | 职责 |
+| --- | --- |
+| `Audio/` | WASAPI 采集、音频源、混音、监听与音频文件播放 |
+| `Core/` | 工程模型、场景、源、BP/地图数据、路径与迁移 |
+| `Output/` | 画面合成、叠层渲染与 MP4 录制输出 |
+| `UI/` | WPF 主窗口、控制台、叠层编辑器和各种对话框 |
+| `Video/` | 窗口枚举、WGC 捕获与 GDI 回退 |
+| `Resources/` | 字体、overlay 素材、图标等内嵌资源 |
+| `examples/` | 示例工程与模板数据 |
+| `App.xaml(.cs)` | 应用启动、单实例、全局异常与命令行入口 |
+| `AiD.csproj` | 目标框架、内嵌资源、依赖与发布配置 |
 
-## 三、界面怎么用
+## 文档
 
-| 想做什么 | 点哪里 |
-|---|---|
-| 抓一个窗口的画面 | **＋ 窗口捕捉**（对话框里可勾选「同时添加这个窗口的音频」） |
-| 抓某个应用/窗口的声音 | **＋ 应用音频（窗口声音）** |
-| 抓麦克风 | **＋ 音频输入** |
-| 抓整个输出设备上正在播放的声音 | **＋ 音频输出回环** |
-| 每一路调音量 | 底部混音器里该路的推子（三次曲线，和 OBS 手感一致）；**✕** 右边是静音 |
-| 把混音送出去听 | **监听：关/开** → 选一个输出设备 |
-| 存档 / 回读 / 排错 | **保存工程 / 读取工程 / 导出诊断包**（关窗时自动保存） |
+开发文档、设计说明、接手记录和实测证据只保留在本地开发目录，**不随本仓库发布**。
 
-> ⚠️ 监听的一个坑：如果同时存在「音频输出回环」源，又把它监听回**同一个**输出设备，会形成正反馈啸叫。
-> 程序默认不启动监听，就是为了避免这个。
+当前仓库包含：源码、示例工程、运行素材、`LICENSE` 和 `THIRD-PARTY-NOTICES.md`。
 
----
+## License
 
-## 四、实现了什么
+源代码使用 [MIT License](./LICENSE)。
 
-### 视频
-- **窗口枚举**：只列可见、有标题、未被 DWM 隐身、尺寸非零的顶层窗口。
-- **窗口捕捉**：主用 **Windows.Graphics.Capture**（能抓被遮挡窗口、独占全屏、硬件加速画面），
-  失败时自动回退 BitBlt / PrintWindow —— 与 OBS 的 `window_capture` 同时保留两种方法是一个思路。
-- **预览**：`Viewbox` + 1920×1080 画布，场景项各自带位置/缩放（坐标语义与 OBS 场景项一致）。
-
-### 音频
-| 源 | 对应 OBS | 说明 |
-|---|---|---|
-| 音频输入捕捉 | `wasapi_input_capture` | 麦克风、线路输入等采集端点 |
-| 音频输出捕捉 | `wasapi_output_capture` | 整个输出设备的回环 |
-| 应用程序音频捕捉 | `wasapi_process_output_capture` | **按窗口所属进程**抓声音 —— 这就是"窗口的音频也要有输入" |
-| —— | —— | 每一路都有：推子（0 → -∞ dB，允许 +26 dB 提升）、静音、post-fader 电平表、开关 |
-
-混音内部固定 **48 kHz / 立体声 / 32bit float**，每个源在自己的链路里重采样到这个格式后求和，
-所以"单独调节某一源的音量"在结构上就是必然成立的，不是靠 UI 补丁。
-
-### 可迁移性（本轮新增）
-- **自包含单文件发布**：一个 exe，免装 .NET、免安装、不写注册表（`tools/publish.ps1`）。
-- **程序自己处理"目录带的完整性标签"**：启动自检完整性，低于 Medium 就会解释原因并**一键生成迁移脚本**
-  （由用户双击执行 —— Low 完整性进程无法自己搬走，原因见 §五），不再依赖某个固定路径的脚本。
-- **系统能力探测与优雅降级**：不满足版本要求的功能会被明确禁用并说明原因，而不是抛 HRESULT。
-- **一键诊断包**：换机器排查问题时直接对比两份 zip。
-- 路径统一走 `Core/AppPaths`：单文件发布时 `Environment.ProcessPath` 才是真的 exe 位置（`AppContext.BaseDirectory` 可能指向解包临时目录）。
-
-### 运行行为
-- **单实例**：正常启动时只允许一个窗口。再次启动不会开出第二份（避免两路同时抓同一个麦克风、两份抢着覆写工程文件），
-  而是**把已有窗口恢复到前台**然后自己静默退出（退出码 0）。
-  命令行模式（`--selftest` / `--tone` / `--screenshot`）**不受限制** —— 程序开着时照样能做验证和截图。
-  按登录会话隔离：同一个用户的多个远程桌面会话各能开一份。
-
-### 界面（0.3.0 起，按 UIUX ver1 重排）
-顶栏：`控制台` ｜ 当前进行（占位）｜ **开始推流**。
-左栏：赛前信息（占位，含 导入/导出模板）。中栏：预览画面，下面是 **视频源** 与 **音频源** 两个面板，
-标题右上角各有 `＋` —— 视频源走窗口捕捉，音频源走音频输入；**每源推子/静音/电平表与主输出都在「音频源」面板里**。
-底部：一条细状态栏；导播模式已删除（2.3.0），改由控制台的「模式选择 → 摸金模式」提供精简直播流程。
-其余功能（4 种来源、录制、监听、保存/读取、诊断包等）都在 **「控制台」** 里按类分组。
-### 赛前信息（0.3.3 起）
-左栏 = 赛前信息面板：**固定 2 支队伍**，每队含队名、主题色（点圆钮开色板）、求生者与监管者名单。
-**求生者恰好 4 名上场**（勾选按顺序在框内显示 1/2/3/4，取消后顺位前移），**监管者恰好 1 名**（勾选整块填白）。
-`导出模板` 把 Excel 模板写到程序目录（ClosedXML，模板只有队名/ID、不含上场信息），`导入` 读回本地 xlsx 自动填表。
-校验（人数、队名重复、主题色相同、队内 ID 重复）**只在底部状态栏提示**，面板里不放说明文字。
-### 输出地基（0.2.2–0.2.4，为推流/录制铺路）
-- **场景合成器**：把场景里所有可见项按各自的位置/缩放画进**一张** 1920×1080 BGRA 画布
-  —— 在此之前"合成"是 WPF 视觉树干的，程序手里根本没有一帧成品可以交给编码器。
-- **输出层（扇出）**：音频块与合成帧会被**原样推给每一个注册的输出端**。
-  音频的扇出点在引擎的拉取线程（唯一消费者所在），视频的在合成线程；监听输出现在只是其中一个普通输出端。
-- **媒体时钟**：音频块与视频帧带同一条时间轴上的 **100 ns 时间戳**（QPC 基准，与 REFERENCE_TIME 同量纲），
-  并实时计算 A/V 偏移；合成跟不上时**跳帧而不是排队堆积**。
-- **MP4 录制（编码器）**：工具栏「● 开始录制」→ H.264 + AAC 的 MP4，用 **Windows 自带的 Media Foundation** 编码器，
-  **不需要装 ffmpeg**（保持零外部依赖、单文件发布不受影响）。
-  文件落在**程序所在目录的 `record\` 文件夹**（不存在会自动新建），文件名 `record-年月日-时分秒.mp4`。
-- **推流到平台**：工具栏「▶ 开始推流」，填平台给的推流地址（+ 串流密钥）即可把本程序的输出推出去。
-  B 站/抖音等用 `rtmp://`（1935），YouTube/Twitch 用 `rtmps://`（TLS，通常 443，能绕过对 1935 的封锁）。
-  **这条需要 PATH 上有 ffmpeg.exe**（录制不需要它）。
-- **不做无用功**：没有输出端时合成线程完全空转；场景里暂时没画面时只清一次画布、之后只重复送帧
-  （帧流不能断，但不再重算像素）。界面会显示"已送出/合成/空闲/跳过"四个数。
-
----
-
-## 五、踩过的最大的一个坑：Low 完整性标签挡住 WGC
-
-**现象**：`IGraphicsCaptureItemInterop::CreateForWindow` / `CreateForMonitor` 一律返回 `E_ACCESSDENIED`，
-但同一台机器上 OBS 的窗口捕捉（日志 `method chosen: WGC`）完全正常。
-
-**排查过程**（每一步都排除一个假设）：
-
-| 对照实验 | 结果 | 排除了 |
-|---|---|---|
-| 托管 COM 封送 vs 裸 vtable 调用 vs WinRT 投影 `TryCreateFromWindowId` | 三条路径全 `0x80070005` | 自写的互操作有问题 |
-| 记事本/终端窗口 vs Chromium 窗口 vs 两块显示器 | 全被拒，且都是 `WDA_NONE`（未设禁止捕捉） | 目标窗口被保护 |
-| 进程树内 / 作业对象外（WMI）/ 计划任务交互式令牌 | 全被拒，环境自述完全一致 | 启动上下文、令牌受限 |
-| 代码签名（自签名证书，`Valid`） | 仍被拒 | 签名是门槛（相关性是巧合：真实软件都签名） |
-| **`icacls` 看文件强制完整性标签** | `Mandatory Label\Low Mandatory Level` | —— **找到了** |
-
-**根因**：`D:\workspace` 目录带 `Low Mandatory Level` 标签（沙箱给工作区打的），工作区里编译出的文件继承它；
-**Windows 会把进程完整性压到不高于所执行文件的标签**，于是进程以 Low 运行，
-而 Windows 拒绝 Low 完整性进程使用屏幕捕捉。
-
-**修法**：把程序放到不带该标签的目录即可 —— 实测**普通拷贝不会带走标签**（新文件继承的是目标目录的标签），
-所以"拷出去"就够了；`icacls <目录> /setintegritylevel (OI)(CI)Medium /T` 只是保险（目标目录本身带标签时用得上）。
-两个部署脚本都会自动做这件事并检查结果。
-
-**为什么程序不能自己搬走**：Low 完整性进程写不进普通目录（no-write-up），也无法提升自己的完整性。
-但**脚本文件不受这个限制** —— cmd.exe 本身在 System32 下没有标签，所以用户双击迁移脚本时，
-那个 cmd 进程是 Medium 完整性，可以正常复制、改标签、再启动。程序生成的迁移脚本正是利用这一点。
-
----
-
-## 六、实测证据
-
-原始日志：[`docs/evidence/selftest-final.log`](docs/evidence/selftest-final.log)（单文件自包含发布件，Windows 11 26H2，进程完整性 Medium）
-
-| 项目 | 实测结果 |
-|---|---|
-| 窗口捕捉（**WGC**） | 实际后端 = `WindowCaptureSource`，58 帧 / 3 秒，**1920×1032**，非黑像素 **99.96%**，平均亮度 236.2 |
-| 每源独立音量 | A 路 0 dB → RMS **0.2365**；B 路 -20 dB → RMS **0.0236**，**比值 0.100**（期望 0.100） |
-| 静音互不影响 | 静音 A 后 A = **0.0000**，B 保持 **0.0236** 不变 |
-| 角色对调 | A=-20 dB / B=0 dB 时 **B/A = 10.0** |
-| 主推子 | 0 dB → 0.2365；主静音 → **0.0000** |
-| 进程回环（窗口声音） | 279 个数据包 / 1 071 360 字节，RMS **0.2379**，静音后 **0.0000** |
-| 监听输出 | 在 `耳机 (ROSE CAMBRIAN)` 上启动成功（44100 Hz/2ch） |
-| **单实例互斥** | 第二个、第三个实例均在 8 秒内**自己退出且退出码 0**，实例数保持 **1**；最小化后启动第二个实例，第一个窗口被**恢复到前台**；程序开着时 `--selftest` 与 `--screenshot` 仍正常（详见 [`docs/evidence/single-instance-verification.txt`](docs/evidence/single-instance-verification.txt)） |
-| **场景合成器** | 13 条像素级断言全过：320×240 **×2 缩放**映射到 (639,479)=(255,255,128)、1:1 映射、越界为不透明黑、白色标记落在预测的 (962,602)；证据图 [`docs/evidence/scene-compose.png`](docs/evidence/scene-compose.png) |
-| **输出层扇出** | 音频 **48 165 帧/秒**，两个 sink 的块数/帧数/序号/样本和完全一致；视频 **31.0 fps**、1920×1080、两个 sink 的校验和**完全相同**、0 跳帧 |
-| **媒体时钟** | 音频/视频时间戳单调且与采样位置 0 次不符；**A/V 偏移全程 0.0–20.6 ms**（小于一帧 33 ms）；单帧合成 3.91 ms |
-| **MP4 录制（编码器）** | 5 秒录制 → 960 KB；**ffprobe 复核**：`h264` 1920×1080@30 + `aac` 48 kHz 2ch，时长 5.067 秒，码率 1.55 Mbps |
-| **空转优化** | 没有输出端时合成 **0 帧**；有输出端但无画面时仍持续送帧、但合成 **0 帧**（原来会白清 7.9 MiB × 30/s） |
-| 单文件发布 | 目录内 1 个文件，76 300 581 字节，版本 0.2.0，运行形态自报"单文件自包含" |
-| 迁移链路 | 从 Low 完整性进程生成脚本 → cmd.exe 执行 → 目标目录 21 文件、exe 标签 Medium、启动进程 Medium |
-
-图片：[`docs/evidence/ui-current.png`](docs/evidence/ui-current.png)（界面）、
-[`docs/evidence/window-capture-wgc.png`](docs/evidence/window-capture-wgc.png)（WGC 抓下来的窗口画面）。
-
----
-
-## 七、已知限制
-
-1. **从带 Low 标签的目录直接运行只能用 BitBlt**（程序会提示并给出一键迁移）。
-2. GDI 回退路线的固有代价：抓不到独占全屏/硬件覆盖层；被完全遮挡时拿到的是屏幕上的那块；
-   `PrintWindow(PW_RENDERFULLCONTENT)` 对本机 Chromium 窗口返回失败，会自动改用屏幕 BitBlt。
-3. **捕捉时的黄色边框无法去掉**：需要 `graphicsCaptureWithoutBorder` 能力，只发给打包应用。
-4. 场景目前是"每个源一个独立图元 + 位置/缩放"，还没有把多源真正合成进同一张纹理的合成器。
-5. 只有监听输出，还没有录制/推流输出。
-6. 设备热插拔后需要在对话框里重新扫描并重新添加（没有做自动重连到具体端点）。
-
----
-
-## 八、下一步建议（按性价比排序）
-
-1. **预览零拷贝**：现在 WGC 帧是 `CopyResource → Map → 托管缓冲 → WritePixels`；改成 `D3DImage` 共享纹理能省两次拷贝。
-2. **场景合成器**：把可见场景项渲染到一张 1920×1080 纹理上再交给输出（滤镜/混合模式的前提）。
-3. **音频输出层**：录制到文件 / RTMP 推流，以及每源 monitoring 三态的完整语义。
-4. **设备热插拔重连**：`IMMNotificationClient` 按设备名重挂源。
-
-> 已完成：单实例互斥（0.2.1）。完整方案与路线见 [`docs/output-and-streaming-plan.md`](docs/output-and-streaming-plan.md)。
+游戏角色、地图、图标等第三方素材**不适用 MIT 许可**；再分发或制作衍生版本前，请阅读 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)，并自行确认素材权利。AiD 与网易、Identity V 官方及任何赛事主办方无隶属关系。
