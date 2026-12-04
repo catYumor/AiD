@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/aid-icon.png" width="96" height="96" alt="AiD" />
+  <img src="./assets/aid-icon-dark.png" width="96" height="96" alt="AiD" />
   <h1>AiD</h1>
   <p>面向《第五人格》赛事的 Windows 导播台：窗口画面、分路音频、BP / 比分 / 地图叠层、摸金流程，以及 MP4 录制。</p>
 
